@@ -158,7 +158,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
 (function () {
   "use strict";
 
-  var UNITS = ["N/C", "V/m", "N", "V", "C", "J", "m", "m/s²", "m/s", "T", "A", "kg", "Hz", "no unit"];
+  var UNITS = ["N/C", "V/m", "N", "V", "C", "J", "m", "m/s²", "m/s", "T", "A", "kg", "Hz", "°", "no unit"];
   var DIRS = ["left", "right", "up", "down"];
   var HINT_LABELS = ["What it's asking", "The idea", "The setup", "First step"];
   var SLIPS = ["concept", "setup", "algebra", "units", "direction"];
@@ -186,7 +186,9 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     { name: "Round 10: what EMR is, and the spectrum", set: "EMR, Topic 34 (phone)",
       blurb: "The new unit. What he taught November 13: accelerating charges make EMR, the two changing fields, why EMR is a wave, the seven types and how each is made, and the three frequency ranges to memorize. Fourteen multiple choice and three you work out: his notes #97 to #103 and #105, EMR EXTRA #5, #8, #13 and #31, the EMR Pre-Exam Review #2, and four written from his lesson. About 25 minutes." },
     { name: "Round 11: Hertz, and measuring the speed of EMR", set: "EMR, Topics 34-37 (phone)",
-      blurb: "Start this after Mr. Dickie teaches Hertz's experiment and Galileo's and Michelson's ways of timing light (notes pp. 75 and 77 to 79). Until you start it, these questions stay out of the daily review. Six multiple choice and two you work out: EMR EXTRA #23 and #28, the EMR Pre-Exam Review #3, his Smartboard example, the example in his notes, and three written from his lessons. About 15 minutes." }
+      blurb: "What he taught by November 17: Hertz's experiment, and Galileo's and Michelson's ways of timing light (notes pp. 75 and 77 to 79). His Quiz #12 covered it. Six multiple choice and two you work out: EMR EXTRA #23 and #28, the EMR Pre-Exam Review #3, his Smartboard example, the example in his notes, and three written from his lessons. About 15 minutes." },
+    { name: "Round 12: refraction, total internal reflection and lenses", set: "EMR, Topics 38-40 (phone)",
+      blurb: "What he taught November 18 to 27: Snell's law, dispersion, the critical angle, and ray diagrams for converging and diverging lenses. Ten multiple choice and nine you work out, with the indices given in each question: his EMR Package pp. 75, 76 and 79, his Practice #12 (C39 and C40), EMR EXTRA #39 and #41, and six written from his notes. About 20 minutes." }
   ];
 
   var STEM12 = "An electron sits between two parallel plates 10.0 cm apart. The field between the plates is 2.50 x 10^3 N/C.";
@@ -1308,7 +1310,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
   // #31 (key: EXTRA QUESTIONS ANSWER KEY, 18 June update), the EMR Pre-Exam Review #2 (key: Practice
   // Session Question ANSWERS, EMR column) and four written from his lesson.
   // Round 11: Hertz, Galileo and Michelson (notes pp. 75 and 77 to 79, recordings zcDhGhUHpYY and
-  // a39cG077TOg), gated until he teaches them: EMR EXTRA #23 and #28, the EMR Pre-Exam Review #3, his
+  // a39cG077TOg), gated until he taught them, ungated November 29 (Michelson taught November 17): EMR EXTRA #23 and #28, the EMR Pre-Exam Review #3, his
   // Smartboard Example 1, the example on notes p. 79 (no key: worked for this page) and three written
   // from his lessons. Every number computed in code with c = 3.00 x 10^8 m/s from the data booklet.
   var FIG_GRAPHS = (function () {
@@ -1477,35 +1479,35 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
   R10_ITEMS.forEach(function (it) { ITEMS.push(it); });
 
   var R11_ITEMS = [
-    { r: 10, src: "own", q: "34h", t: 34, kind: "Hertz's experiment", gate: true, easy: true, from: "his notes, p. 75, and his Topic 34 review recording",
+    { r: 10, src: "own", q: "34h", t: 34, kind: "Hertz's experiment", easy: true, from: "his notes, p. 75, and his Topic 34 review recording",
       text: "Hertz's spark-gap experiment mattered because it",
       options: ["measured the speed of light for the first time", "was the first to detect EMR, which supported Maxwell's theory", "showed that light is made of particles", "produced the first X-rays"], answer: 1,
       hints: ["Maxwell predicted EMR on paper. Someone still had to find it.",
               "Hertz made electrons accelerate across a gap, and an antenna some distance away picked something up.",
               "The antenna detected EMR that had crossed the room, as Maxwell's theory said it would.",
               "The waves he detected were named radio waves. Which option fits?"] },
-    { r: 10, src: "own", q: "36a", t: 36, kind: "Why Galileo's method failed", gate: true, easy: true, from: "his notes, p. 77, and his Topics 36 and 37 recording",
+    { r: 10, src: "own", q: "36a", t: 36, kind: "Why Galileo's method failed", easy: true, from: "his notes, p. 77, and his Topics 36 and 37 recording",
       text: "Galileo and an assistant uncovered lanterns on hills 1 km apart and timed the light. The result was nowhere near the real speed of light, mainly because",
       options: ["the hills were not exactly 1 km apart", "lantern light travels more slowly than sunlight", "human reaction time was far longer than the light's travel time", "the air between the hills slowed the light down"], answer: 2,
       hints: ["Think about how long light takes to go 2 km, there and back.",
               "At 3.00 x 10^8 m/s, 2 km takes about 7 millionths of a second.",
               "Compare that with how long a person takes to see a light and uncover a lantern.",
               "Which of the two times is bigger, and by how much?"] },
-    { r: 10, src: "eextra", q: "23", page: 10, t: 36, kind: "What the speed experiments assume", gate: true, stem: S_SPEEDS,
+    { r: 10, src: "eextra", q: "23", page: 10, t: 36, kind: "What the speed experiments assume", stem: S_SPEEDS,
       text: "These methods all use the principle of (i), which requires the nature of EMR to be (ii). The two blanks are",
       options: ["(i) accelerated motion; (ii) wave-like only", "(i) accelerated motion; (ii) wave-like or particle-like", "(i) uniform motion; (ii) wave-like only", "(i) uniform motion; (ii) wave-like or particle-like"], answer: 3,
       hints: ["Two blanks. Do the first one first: what equation does every one of these experiments use?",
               "They all measure a distance and a time and divide: v = d / t. That is motion at a constant speed.",
               "For the second blank: does v = d / t care whether the thing moving is a wave or a particle?",
               "A ball and a water wave both obey v = d / t, so these experiments can't tell which one light is."] },
-    { r: 10, src: "eprerev", q: "3", page: 2, t: 36, kind: "Michelson's rotating mirror", gate: true, stem: S_MICH, fig: FIG_MICH,
+    { r: 10, src: "eprerev", q: "3", page: 2, t: 36, kind: "Michelson's rotating mirror", stem: S_MICH, fig: FIG_MICH,
       text: "As the mirror spins faster, the lowest rotation frequency at which the detector shows a full signal again is",
       options: ["6.25 x 10^2 revolutions per second", "1.25 x 10^3 revolutions per second", "5.00 x 10^3 revolutions per second", "1.00 x 10^4 revolutions per second"], answer: 0,
       hints: ["The mirror has to turn exactly one face, 1/8 of a turn, while the light is away.",
               "First find how long the light is away. It goes there and back.",
               "t = d / c with d = 60.0 km. That is the time for 1/8 of a turn, so one full turn takes 8t.",
               "t = 6.00 x 10^4 ÷ 3.00 x 10^8 = 2.00 x 10^-4 s. The period is T = 8t, and f = 1 / T."] },
-    { r: 10, src: "sbm", q: "1", t: 36, kind: "Michelson's rotating mirror", gate: true, srcLine: "His EMR Smartboard notes · Michelson, Example 1",
+    { r: 10, src: "sbm", q: "1", t: 36, kind: "Michelson's rotating mirror", srcLine: "His EMR Smartboard notes · Michelson, Example 1",
       text: "A set of 8 rotating mirrors in a Michelson experiment turns at 600 Hz. The mirrors are 35.0 km from a curved mirror on a second hill. Find the speed of light this experiment gives.",
       value: 3.36e8, show: ["3.36", 8], units: ["m/s"],
       note: "Close to the accepted 3.00 x 10^8 m/s, but not equal to it: the question asks what this experiment's numbers give.",
@@ -1513,7 +1515,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
               "The light is seen when the mirror turns one face, 1/8 of a turn, while the light is away.",
               "One full turn takes T = 1 / f. The light's travel time is T / 8. The distance is 2 x 35.0 km, in metres.",
               "T = 1 / 600 s, so t = 1 / 4800 s = 2.08 x 10^-4 s. Then v = 7.00 x 10^4 ÷ t."] },
-    { r: 10, src: "nex", q: "79", page: 79, t: 36, kind: "Michelson's rotating mirror", gate: true, srcLine: "His notes · the example on p. 79 (not in the textbook)",
+    { r: 10, src: "nex", q: "79", page: 79, t: 36, kind: "Michelson's rotating mirror", srcLine: "His notes · the example on p. 79 (not in the textbook)",
       text: "Students repeat Michelson's experiment with a 10-sided rotating mirror. The second mirror is 30.0 km away. Find the lowest rotation frequency at which the observer sees the reflected light.",
       value: 500, show: ["5.00", 2], units: ["Hz"],
       note: "Worked for this page. His notes leave the answer to this example blank.",
@@ -1521,14 +1523,14 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
               "The mirror turns 1/10 of a rotation while the light makes the round trip.",
               "The round trip is 60.0 km. t = d / c. One full rotation takes 10t.",
               "t = 2.00 x 10^-4 s, so T = 2.00 x 10^-3 s. Then f = 1 / T."] },
-    { r: 10, src: "own", q: "36b", t: 36, kind: "Michelson's rotating mirror", gate: true, from: "his Topics 36 and 37 recording",
+    { r: 10, src: "own", q: "36b", t: 36, kind: "Michelson's rotating mirror", from: "his Topics 36 and 37 recording",
       text: "An 8-sided mirror first sends the light to the observer when it turns at a frequency f. As the frequency keeps rising, the observer next sees the light at",
       options: ["1.5 f", "2 f", "4 f", "8 f"], answer: 1,
       hints: ["At f, the mirror turns one face, 1/8 of a turn, while the light is away.",
               "The light's travel time doesn't change. Only the mirror's speed does.",
               "The light is seen again when the mirror turns exactly two faces in that same time.",
               "Two faces in the time it used to turn one. How many times faster is that?"] },
-    { r: 10, src: "eextra", q: "28", page: 11, t: 36, kind: "Distance, speed and time", gate: true,
+    { r: 10, src: "eextra", q: "28", page: 11, t: 36, kind: "Distance, speed and time",
       text: "A microwave generator sends a signal to a receiver 50.0 km away. The time the microwaves take to get there is",
       options: ["6.00 x 10^-4 s", "5.10 x 10^-4 s", "3.33 x 10^-4 s", "1.67 x 10^-4 s"], answer: 3,
       hints: ["One way only: from the generator to the receiver.",
@@ -1537,6 +1539,175 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
               "50.0 km = 5.00 x 10^4 m. Divide by 3.00 x 10^8 m/s."] }
   ];
   R11_ITEMS.forEach(function (it) { ITEMS.push(it); });
+
+  // Round 12: Topics 38 to 40, taught November 18 to 27 (recordings gP4SMTIXITE, UpOLcS1lsUU, 4MkbXLVJPtY,
+  // 2MgLx4V3xiU): refraction and Snell's law, dispersion, total internal reflection, lens ray diagrams.
+  // Sources: his EMR Package, Topic 38 Example 1 and 2 (p. 75) and Practice #4, #6 and #8 (p. 76; HW Check #10,
+  // handed in November 23) and Topic 39 Practice #2 (p. 79); his Practice #12 (C39 and C40), posted November 25,
+  // questions MC 1 and NR 1 to 3 (no key on file: worked for this page); EMR EXTRA #39 (p. 17) and #41 (p. 18)
+  // (key: EXTRA QUESTIONS ANSWER KEY, 18 June update: B and B); six written from his notes pp. 85 to 89 and
+  // his recordings. Indices from his Smartboard table (slide 19); every number computed in code. Lens
+  // mathematics (notes p. 92) is not in this round: he has not taught it yet.
+  var FIG_LAYERS =
+    '<svg viewBox="0 0 320 212" role="img" aria-label="Four layers stacked with parallel boundaries: air, n = 1.00, on top; then water, n = 1.33; glass, n = 1.50; and plastic, n = 1.40, at the bottom. A ray comes down from the upper left, striking the water at 36.8 degrees to the normal, and bends toward the normal at each boundary it crosses into a higher index, then away from it entering the plastic.">' +
+    '<defs><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="mk" d="M0 0 L10 5 L0 10 z"></path></marker></defs>' +
+    '<path class="fine" d="M16 56 H220 M16 106 H220 M16 156 H220"></path>' +
+    '<text x="228" y="40">air</text><text x="228" y="54" font-size="11">n = 1.00</text>' +
+    '<text x="228" y="86">water</text><text x="228" y="100" font-size="11">n = 1.33</text>' +
+    '<text x="228" y="136">glass</text><text x="228" y="150" font-size="11">n = 1.50</text>' +
+    '<text x="228" y="186">plastic</text><text x="228" y="200" font-size="11">n = 1.40</text>' +
+    '<path class="fine" stroke-dasharray="3 3" d="M90 30 V82 M115.3 80 V132 M137 130 V182"></path>' +
+    '<path class="fine" style="stroke: var(--ink); stroke-width: 2" d="M60 16 L90 56 L115.3 106 L137 156 L158.2 201" marker-end="url(#ahr)"></path>' +
+    '<text x="96" y="26" font-size="11">θa = 36.8°</text><text x="143" y="130" font-size="11">θg ?</text></svg>';
+  var S_LAYERS = "Clear materials are stacked in layers with parallel surfaces: air (n = 1.00), water (n = 1.33), glass (n = 1.50) and plastic (n = 1.40). A ray of light in the air strikes the water at 36.8° to the normal, as shown.";
+  var S_CRIT = "Students look for the pair of materials that gives the largest critical angle for one wavelength of visible light. For that wavelength the indices of refraction are: water 1.33, glass 1.46, quartz 1.54, flint glass 1.70.";
+  var S_PRISM = "Students shine a red laser into a rectangular acrylic block from the air. The beam enters through the bottom face and leaves through the top face, which is parallel to it. They repeat the trial with a green laser at the same angle of incidence. Comparisons: 1 = less than, 2 = greater than, 3 = the same as.";
+  var R12_ITEMS = [
+    { r: 11, src: "own", q: "38a", t: 38, kind: "What changes when light refracts", easy: true, from: "his notes, p. 86, and his Topic 38 recording",
+      text: "Light passes from air into water. Which of these stays the same?",
+      options: ["its speed", "its wavelength", "its frequency", "the angle it makes with the normal"], answer: 2,
+      hints: ["Three of these change at the boundary. One is fixed when the light is made.",
+              "Going into a higher index, the light slows down, and its wavelength and its angle shrink with the speed.",
+              "Snell's law links sin θ, v, λ and n. One property of the wave isn't in it at all.",
+              "The source sets how many waves pass each second. Can the water change that?"] },
+    { r: 11, src: "pq12", q: "mc1", t: 38, kind: "Index of refraction and speed", stem: S_LAYERS, fig: FIG_LAYERS,
+      text: "The light travels slowest through",
+      options: ["air", "water", "glass", "plastic"], answer: 2,
+      note: "Worked for this page: his practice quiz has no key on file.",
+      hints: ["The speed in a material depends only on its index of refraction.",
+              "n = c / v, so v = c / n.",
+              "The bigger the index, the smaller the speed.",
+              "Which layer has the biggest n?"] },
+    { r: 11, src: "pkg", q: "38e1", page: 75, t: 38, kind: "Speed of light in a material", srcLine: "His EMR Package · Topic 38, Example 1 · p. 75",
+      text: "Find the speed of light in a ruby (n = 1.54).",
+      value: 1.94805e8, show: ["1.95", 8], units: ["m/s"],
+      note: "He gets 1.95 x 10^8 m/s in his Topic 38 recording.",
+      hints: ["The index of refraction compares the speed of light in a vacuum with its speed in the material.",
+              "n = c / v.",
+              "Rearrange: v = c / n, with c = 3.00 x 10^8 m/s.",
+              "3.00 x 10^8 ÷ 1.54."] },
+    { r: 11, src: "own", q: "38b", t: 38, kind: "Dispersion", from: "his notes, p. 85, and his Topic 38 recording",
+      text: "White light enters a glass prism and spreads out into colours. Compared with red light, violet light in the glass has",
+      options: ["a larger index of refraction, so it bends more", "a smaller index of refraction, so it bends more", "a larger index of refraction, so it bends less", "the same index of refraction, but a greater speed"], answer: 0,
+      hints: ["The colours spread out because each one bends by a different amount.",
+              "In his diagram, red bends the least and violet bends the most.",
+              "More bending means a bigger index of refraction for that colour.",
+              "Higher frequency, bigger n, more bending. Which colour has the higher frequency?"] },
+    { r: 11, src: "pkg", q: "38e2", page: 75, t: 38, kind: "Snell's law", srcLine: "His EMR Package · Topic 38, Example 2 · p. 75",
+      text: "Light passes from water (n = 1.33) into ice (n = 1.31) and refracts at 40.0°. Find the angle at which it struck the water–ice boundary.",
+      value: 39.2847, show: ["39.3", 0], units: ["°"],
+      note: "In his recording he checks it: the index drops only a little, so the angle changes only a little, 39° to 40°.",
+      hints: ["You have the angle in the second medium. You want the angle in the first.",
+              "Snell's law: n₁ sin θ₁ = n₂ sin θ₂. Medium 1 is the water and medium 2 is the ice.",
+              "sin θ₁ = n₂ sin θ₂ ÷ n₁ = 1.31 × sin 40.0° ÷ 1.33.",
+              "Then take the inverse sine. The ice has the lower index, so the angle in the water should be a little under 40°."] },
+    { r: 11, src: "pkg", q: "38p4", page: 76, t: 38, kind: "Snell's law", srcLine: "His EMR Package · Topic 38, Practice #4 · p. 76",
+      text: "Light passes from crown glass (n = 1.52) into air and refracts at 55.0°. Find the angle at which it struck the glass–air boundary.",
+      value: 32.6068, show: ["32.6", 0], units: ["°"],
+      note: "Worked for this page.",
+      hints: ["Glass to air: the index goes down, so the light bends away from the normal. The angle in the glass is the smaller one.",
+              "n₁ sin θ₁ = n₂ sin θ₂, with medium 1 the crown glass.",
+              "sin θ₁ = 1.00 × sin 55.0° ÷ 1.52.",
+              "sin 55.0° = 0.819. Divide by 1.52, then take the inverse sine."] },
+    { r: 11, src: "pkg", q: "38p6", page: 76, t: 38, kind: "Snell's law", srcLine: "His EMR Package · Topic 38, Practice #6 · p. 76",
+      text: "Light passes from water (n = 1.33) into quartz glass (n = 1.47) and refracts at 25.0°. Find the angle of incidence.",
+      value: 27.8533, show: ["27.9", 0], units: ["°"],
+      note: "Worked for this page.",
+      hints: ["The angle of incidence is the angle in the first medium, the water.",
+              "Snell's law: n₁ sin θ₁ = n₂ sin θ₂.",
+              "sin θ₁ = 1.47 × sin 25.0° ÷ 1.33.",
+              "Check: the light goes into the higher index, so the angle in the water should be bigger than 25.0°."] },
+    { r: 11, src: "pkg", q: "38p8", page: 76, t: 38, kind: "Ratio of speeds", srcLine: "His EMR Package · Topic 38, Practice #8 · p. 76",
+      text: "Find the ratio of the speed of light in crown glass (n = 1.52) to the speed of light in quartz glass (n = 1.47).",
+      value: 0.967105, show: ["0.967", 0], units: ["no unit"],
+      note: "Worked for this page. It is less than 1: light is slower in crown glass, which has the bigger index.",
+      hints: ["A ratio is one value divided by the other: v(crown) ÷ v(quartz).",
+              "Speed and index go opposite ways: v = c / n.",
+              "So v(crown) ÷ v(quartz) = n(quartz) ÷ n(crown). The c cancels.",
+              "1.47 ÷ 1.52."] },
+    { r: 11, src: "pq12", q: "nr1", t: 38, kind: "Snell's law through layers", stem: S_LAYERS, fig: FIG_LAYERS,
+      text: "Find the angle of refraction in the glass, θg. On his quiz this is a three-digit numerical response.",
+      value: 23.5406, show: ["23.5", 0], units: ["°"],
+      note: "Worked for this page: his practice quiz has no key on file. With parallel layers, n sin θ is the same in every layer, so going straight from air to glass gives the same answer.",
+      hints: ["The light crosses two boundaries before it reaches the glass: air to water, then water to glass.",
+              "Use Snell's law at each boundary. The angle leaving one layer is the angle entering the next.",
+              "Air to water first: sin θw = 1.00 × sin 36.8° ÷ 1.33. Then water to glass with that angle.",
+              "θw = 26.8°. Then sin θg = 1.33 × sin 26.8° ÷ 1.50."] },
+    { r: 11, src: "pq12", q: "nr3", t: 38, kind: "Dispersion in a block", stem: S_PRISM,
+      text: "Write the comparison number (1, 2 or 3) for each, in this order: the block's index of refraction for green compared with red; the angle of refraction inside the block, green compared with red; the speed of green in the block compared with red; the angle at which green leaves the top face compared with red.",
+      value: 2113, show: ["2113", 0], units: ["no unit"], unitLabel: "(four digits)", tol: 0.00001,
+      note: "Worked for this page: his practice quiz has no key on file. The top and bottom faces are parallel, so each colour leaves at the angle it went in at.",
+      hints: ["Green has a higher frequency than red. Start from what that does to n.",
+              "Higher frequency, bigger index. A bigger index means more bending, so a smaller angle inside, and a lower speed.",
+              "For the last one: the light leaves through a face parallel to the one it entered. n sin θ is the same on both sides of the block.",
+              "Greater, less, less, and the last one?"] },
+    { r: 11, src: "own", q: "39a", t: 39, kind: "Total internal reflection", easy: true, from: "his notes, p. 87, and his Topic 39 recordings",
+      text: "Total internal reflection can happen only when light",
+      options: ["goes from a low index to a high index, at more than the critical angle", "goes from a high index to a low index, at more than the critical angle", "goes from a high index to a low index, at less than the critical angle", "strikes the boundary straight on, along the normal"], answer: 1,
+      hints: ["Two conditions. The first is about which way the light crosses the boundary.",
+              "Going into a lower index, the light bends away from the normal, so the refracted angle can reach 90°.",
+              "Into a higher index, the refracted angle is always smaller than the incident one, so it can never reach 90°.",
+              "And at the critical angle refraction is at 90°. Past it, there's no refraction at all."] },
+    { r: 11, src: "pq12", q: "nr2", t: 39, kind: "Critical angle",
+      text: "Find the critical angle when light passes from water (n = 1.33) into air.",
+      value: 48.7535, show: ["48.8", 0], units: ["°"],
+      note: "Worked for this page: his practice quiz has no key on file. The same question is the Topic 39 example in his EMR Package, p. 79.",
+      hints: ["At the critical angle, the refracted ray runs along the boundary: θ₂ = 90°.",
+              "Snell's law with sin 90° = 1: sin θc = n₂ ÷ n₁.",
+              "From water into air: n₁ = 1.33, n₂ = 1.00.",
+              "sin θc = 1.00 ÷ 1.33. Then the inverse sine."] },
+    { r: 11, src: "pkg", q: "39p2", page: 79, t: 39, kind: "Critical angle", srcLine: "His EMR Package · Topic 39, Practice #2 · p. 79",
+      text: "Find the critical angle for zircon (n = 1.92) in air.",
+      value: 31.3889, show: ["31.4", 0], units: ["°"],
+      note: "Worked for this page.",
+      hints: ["Total internal reflection needs high index to low: from the zircon into the air.",
+              "sin θc = n₂ ÷ n₁, with n₂ the smaller index.",
+              "sin θc = 1.00 ÷ 1.92.",
+              "0.521. Now the inverse sine."] },
+    { r: 11, src: "eextra", q: "39", page: 17, t: 39, kind: "Which critical angle is largest", stem: S_CRIT,
+      text: "The largest critical angle for this wavelength is produced for light going from",
+      options: ["glass to quartz", "quartz to glass", "water to flint glass", "flint glass to water"], answer: 1,
+      hints: ["Two of these can't have a critical angle at all. Which ones go from low to high index?",
+              "That leaves quartz to glass and flint glass to water.",
+              "sin θc = n₂ ÷ n₁. The closer the two indices, the closer that is to 1.",
+              "His rule: the smaller the difference in index, the bigger the critical angle."] },
+    { r: 11, src: "own", q: "40a", t: 40, kind: "Converging lens ray diagram", from: "his notes, p. 88, and his Topic 40 recording",
+      text: "An object is placed farther than 2F from a converging lens. The image is",
+      options: ["larger, inverted and real", "smaller, inverted and real", "smaller, upright and virtual", "larger, upright and virtual"], answer: 1,
+      hints: ["Draw the two rays: parallel to the axis then through F, and straight through the optical centre.",
+              "The two refracted rays themselves cross on the far side of the lens.",
+              "They cross below the principal axis, between F and 2F.",
+              "Solid lines crossing means real. Below the axis means inverted. Is it bigger or smaller than the object?"] },
+    { r: 11, src: "own", q: "40b", t: 40, kind: "Converging lens ray diagram", from: "his notes, p. 88, and his Topic 40 recording",
+      text: "An object is placed between F and 2F in front of a converging lens, as in a movie projector. The image is",
+      options: ["smaller, inverted and real", "larger, inverted and real", "larger, upright and virtual", "the same size, inverted and real"], answer: 1,
+      hints: ["Same two rays as before. Only the object has moved closer.",
+              "The rays still cross on the far side of the lens, so the image can go on a screen.",
+              "They cross beyond 2F now, farther from the axis than the object's top.",
+              "A projector throws a big, upside-down image onto the screen. Which option is that?"] },
+    { r: 11, src: "eextra", q: "41", page: 18, t: 40, kind: "Object inside F",
+      text: "A converging lens has a focal length of 30 cm. The image of an object placed 12 cm to the left of the lens is",
+      options: ["larger, inverted, and to the right of the lens", "larger, erect, and to the left of the lens", "smaller, inverted, and to the left of the lens", "smaller, erect, and to the right of the lens"], answer: 1,
+      hints: ["12 cm is less than the 30 cm focal length: the object is inside F.",
+              "Draw the two rays. After the lens they spread apart and never cross.",
+              "Extend them backward as dotted lines. They meet on the object's side, above the axis.",
+              "That's the magnifying glass in his lesson. Dotted lines meeting means virtual, and a virtual image is on the object's side."] },
+    { r: 11, src: "own", q: "40c", t: 40, kind: "Diverging lens", easy: true, from: "his notes, p. 89, and his Topic 40 recording",
+      text: "Wherever the object is placed, a diverging lens forms an image that is",
+      options: ["smaller, upright and virtual", "smaller, inverted and real", "larger, upright and virtual", "larger, inverted and real"], answer: 0,
+      hints: ["In a diverging lens, the parallel ray bends away from F on the object's side.",
+              "Extend that ray back to F as a dotted line. The ray through the optical centre goes straight.",
+              "They meet between F and the lens, on the object's side, above the axis.",
+              "He says it's the same every time for a diverging lens. Dotted lines, above the axis, closer than the object."] },
+    { r: 11, src: "own", q: "40d", t: 40, kind: "Real or virtual", from: "his notes, p. 89, and his Topic 40 recording",
+      text: "On a lens ray diagram, how can you tell the image is virtual?",
+      options: ["the refracted rays themselves cross", "only the dotted extensions of the refracted rays cross", "the image is on the opposite side of the lens from the object", "the image is upside down"], answer: 1,
+      hints: ["A real image can be projected onto a screen. A virtual one can't.",
+              "Light really reaches a real image, so the actual rays meet there.",
+              "For a virtual image, the rays only seem to come from it. You find it by tracing them backward.",
+              "Solid lines or dotted lines?"] }
+  ];
+  R12_ITEMS.forEach(function (it) { ITEMS.push(it); });
 
   ITEMS.forEach(function (it) {
     if (!it.src) it.src = it.r === 0 ? "ws" : "notes";
@@ -1629,7 +1800,22 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     galileo:   ["a39cG077TOg", 183,  "Topics 36 and 37: Michelson (why Galileo's result wasn't valid)"],
     mich:      ["a39cG077TOg", 241,  "Topics 36 and 37: Michelson's rotating mirror (the setup)"],
     michTime:  ["a39cG077TOg", 424,  "Topics 36 and 37: Michelson's rotating mirror (one eighth of a rotation, then the time)"],
-    michMore:  ["a39cG077TOg", 662,  "Topics 36 and 37: Michelson's rotating mirror (two eighths, three eighths)"]
+    michMore:  ["a39cG077TOg", 662,  "Topics 36 and 37: Michelson's rotating mirror (two eighths, three eighths)"],
+    refrWhat:  ["gP4SMTIXITE", 301,  "Topic 38: Refraction (speed, angle and wavelength change; frequency doesn't)"],
+    refrIdx:   ["gP4SMTIXITE", 481,  "Topic 38: Refraction (index of refraction, n = c / v)"],
+    refrDisp:  ["gP4SMTIXITE", 660,  "Topic 38: Refraction (dispersion: violet bends the most)"],
+    refrSnell: ["gP4SMTIXITE", 1020, "Topic 38: Refraction (Snell's law, angles from the normal)"],
+    refrRuby:  ["gP4SMTIXITE", 1320, "Topic 38: Refraction (Example 1: the speed of light in ruby)"],
+    refrIce:   ["gP4SMTIXITE", 1441, "Topic 38: Refraction (Example 2: water to ice)"],
+    tirHow:    ["4MkbXLVJPtY", 0,    "Topic 39, part 2: total internal reflection only from high index to low"],
+    tirCalc:   ["4MkbXLVJPtY", 181,  "Topic 39, part 2: the critical angle from Snell's law (θ2 = 90°)"],
+    tirZircon: ["4MkbXLVJPtY", 427,  "Topic 39, part 2: the critical angle for zircon"],
+    tirDiff:   ["4MkbXLVJPtY", 542,  "Topic 39, part 2: bigger difference in index, smaller critical angle"],
+    lensFar:   ["2MgLx4V3xiU", 360,  "Topic 40: Lens ray diagrams (object beyond 2F)"],
+    lensReal:  ["2MgLx4V3xiU", 720,  "Topic 40: Lens ray diagrams (real or virtual)"],
+    lensMid:   ["2MgLx4V3xiU", 1000, "Topic 40: Lens ray diagrams (object between F and 2F: the projector)"],
+    lensIn:    ["2MgLx4V3xiU", 1380, "Topic 40: Lens ray diagrams (object inside F: the magnifying glass)"],
+    lensDiv:   ["2MgLx4V3xiU", 1745, "Topic 40: Lens ray diagrams (a diverging lens: smaller, upright, virtual every time)"]
   };
   var VMAP = {
     ws1: "point", ws3: "point", ws5: "fq", ws7: "fq", ws8: "net", ws9: "net", ws10: "plates", ws12a: "plates", ws12b: "fq", ws12c: "accel",
@@ -1650,7 +1836,10 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     notes97: "emrAccel", own34a: "emrAccel", notes105: "emrChange", eextra5: "emrPerp", eextra13: "emrPerp", eextra8: "emrAccel", eprerev2: "emrChange",
     own34b: "emrPolar", notes99: "emrTypes", notes100: "emrTypes", notes103: "emrTypes", notes98: "emrGamma", notes101: "emrXray", notes102: "emrMade",
     own34c: "emrRanges", own34d: "emrWaveEq", eextra31: "emrWaveEq",
-    own34h: "hertz", own36a: "galileo", eextra23: "mich", eprerev3: "michTime", sbm1: "michTime", nex79: "michTime", own36b: "michMore"
+    own34h: "hertz", own36a: "galileo", eextra23: "mich", eprerev3: "michTime", sbm1: "michTime", nex79: "michTime", own36b: "michMore",
+    own38a: "refrWhat", pq12mc1: "refrIdx", pkg38e1: "refrRuby", own38b: "refrDisp", pkg38e2: "refrIce", pkg38p4: "refrSnell", pkg38p6: "refrSnell",
+    pkg38p8: "refrIdx", pq12nr1: "refrSnell", pq12nr3: "refrDisp", own39a: "tirHow", pq12nr2: "tirCalc", pkg39p2: "tirZircon", eextra39: "tirDiff",
+    own40a: "lensFar", own40b: "lensMid", eextra41: "lensIn", own40c: "lensDiv", own40d: "lensReal"
   };
   ITEMS.forEach(function (it) { if (VMAP[it.id]) it.v = V[VMAP[it.id]]; });
 
@@ -1658,17 +1847,25 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
   var SESSION = 4;            // cards in a daily review: one easy opener, two mixed, one paper problem
   var EXTRA = 2;              // cards added by "Two more"
   var GAPS = [2, 4, 7];       // days until an item returns after 1, 2, 3 first-time-right answers in a row
-  var TOPIC_ORDER = [34, 36, 31, 30, 29, 28, 27, 26, 25, 24, 33, 32, 23, 21, 20, 22, 19, 18];
+  var TOPIC_ORDER = [38, 39, 40, 34, 36, 31, 30, 29, 28, 27, 26, 25, 24, 33, 32, 23, 21, 20, 22, 19, 18];
   // The unit he is teaching now. Outside a pre-test run, each day's new cards start with the next new
   // question from each of these topics (once taught) and its next new paper question; the older
   // topics follow, one question each, with a different topic leading each day.
-  var CURRENT = [34, 36];
-  // The Magnetism unit test is Thursday, November 12. Until then the daily review leads with magnetism:
-  // the newest rounds' questions are dealt first, in the order he taught them, and a magnetism question
-  // that is due comes before an electricity one. After the test the normal rotation takes over again.
-  var TEST_DAY = dayNum(new Date(2026, 10, 12).getTime());
-  function preTest() { return today() <= TEST_DAY; }
-  function magRank(it) { return it.r >= 6 ? 0 : (it.t >= 24 ? 1 : 2); }
+  var CURRENT = [38, 39, 40];
+  // Before a unit test the daily review leads with that unit: the unit's rounds (TEST_FROM_ROUND and
+  // after, counted from 0) are dealt first, in the order he taught them, and a due question from the
+  // unit (topics TEST_UNIT_FROM and up) comes before an older one. After the test the normal rotation
+  // takes over again. Used for the Magnetism test (November 12: rounds from 6, topics from 24).
+  // Set for the EMR unit test: TEST_DAY stays null until the date is posted; then it is the one line to
+  // change, e.g. dayNum(new Date(2026, 11, 10).getTime()) for Thursday, December 10 (months count from 0).
+  var TEST_DAY = null;
+  var TEST_FROM_ROUND = 9;   // Round 10 on: the EMR rounds
+  var TEST_UNIT_FROM = 34;   // Topic 34 on: the EMR unit
+  var TEST_NAME = "EMR unit test";
+  function preTest() { return TEST_DAY !== null && today() <= TEST_DAY; }
+  function unitRank(it) { return it.r >= TEST_FROM_ROUND ? 0 : (it.t >= TEST_UNIT_FROM ? 1 : 2); }
+  function testDayText() { var d = new Date(TEST_DAY * 864e5); d = new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    return d.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" }); }
 
   // Test mode: open the page with #test on the end of its address. It keeps its own separate
   // answers and schedule, so trying things out never touches the real log.
@@ -1747,6 +1944,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     if (it.src === "mws") return "His Magnetism practice sheet · Topic " + it.st + " #" + it.q + " · p. " + it.page;
     if (it.src === "prerev") return "His E&M Pre-Exam Review · #" + it.q + " · p. " + it.page;
     if (it.src === "p16") return "His Practice #16, November 4 · question " + it.q;
+    if (it.src === "pq12") return "His Practice #12 (C39 and C40), November 25 · " + (it.q === "mc1" ? "multiple choice 1" : "numerical response " + it.q.slice(2));
     if (it.src === "own") return "Written for this page from " + it.from + " · Topic " + it.t;
     return "His notes · #" + it.q + " · p. " + it.page;
   }
@@ -1760,6 +1958,8 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     if (s === "p16") return "practice16 " + it.q;
     if (s === "sbm") return "smartboard ex " + it.q;
     if (s === "nex") return "notes example p." + it.q;
+    if (s === "pkg") return "package " + it.q;
+    if (s === "pq12") return "practice12 " + it.q;
     return "sheet " + (it.t === 23 ? "T23 " : "") + it.q;
   }
 
@@ -1793,12 +1993,12 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
       if (isMC(head)) for (var k = 0; k < l.length; k++) if (!isMC(l[k])) { freshList.push(l.splice(k, 1)[0]); break; }
     });
     if (preTest()) {
-      // Before the unit test: Rounds 7 to 9 first, in the order he taught them, then the rotation.
+      // Before the unit test: the unit's rounds first, in the order he taught them, then the rotation.
       var lastRounds = [];
-      Object.keys(byTopic).forEach(function (tp) { byTopic[tp] = byTopic[tp].filter(function (it) { if (it.r >= 6) { lastRounds.push(it); return false; } return true; }); });
+      Object.keys(byTopic).forEach(function (tp) { byTopic[tp] = byTopic[tp].filter(function (it) { if (it.r >= TEST_FROM_ROUND) { lastRounds.push(it); return false; } return true; }); });
       lastRounds.sort(function (a, b) { return IDX[a.id] - IDX[b.id]; });
       freshList = lastRounds;
-      var stable = function (list) { return list.map(function (it, k) { return [magRank(it), k, it]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }); };
+      var stable = function (list) { return list.map(function (it, k) { return [unitRank(it), k, it]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }); };
       due = stable(due); later = stable(later);
     }
     for (var more = true; more;) {
@@ -2033,8 +2233,8 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
       h += "</div><p>Nothing left to review today.</p>";
     }
     h += '<p class="muted small">Review sessions in the last 7 days: ' + week + ".</p>";
-    if (preTest()) h += '<p class="small"><strong>Magnetism unit test Thursday, November 12.</strong> Until then, today’s review leads with the newest magnetism questions. Rounds 7 and 8 below are the rest of the unit and his test review; do them in one sitting if you want the full set before Thursday.</p>';
-    else if (roundDone(9) < roundIdx(9).length) h += '<p class="small"><strong>New unit: electromagnetic radiation.</strong> Round 10 below is his first EMR lesson (Topic 34, November 13) in one sitting. Do it once before his first EMR quiz.</p><button class="ghost" id="gonew" type="button">' + (roundDone(9) > 0 ? "Carry on with Round 10" : "Start Round 10") + "</button>";
+    if (preTest()) h += '<p class="small"><strong>' + esc(TEST_NAME) + " " + esc(testDayText()) + '.</strong> Until then, today’s review leads with this unit’s questions, in the order he taught them. Rounds ' + (TEST_FROM_ROUND + 1) + " to " + ROUNDS.length + ' below are the whole unit; do the ones you haven’t finished if you want the full set before the test.</p>';
+    else if (roundDone(11) < roundIdx(11).length) h += '<p class="small"><strong>New: refraction and lenses.</strong> Round 12 is what he taught November 18 to 27: Snell’s law, the critical angle and lens ray diagrams. Today’s review now starts with it; the full round is about 20 minutes in one sitting.</p><button class="ghost" id="gonew" type="button">' + (roundDone(11) > 0 ? "Carry on with Round 12" : "Start Round 12") + "</button>";
     h += "</div>";
 
     h += '<h2 class="sub">Practice rounds</h2>';
@@ -2048,7 +2248,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     h += '<p class="muted small">If you get one wrong, you get a hint instead of the answer. You can ask for more hints, one at a time. Your answers stay on this phone unless you copy them.</p>';
     h += '<p class="muted small">The numbers and question numbers match Mr. Dickie’s sheets, so you can find each question on your own copy. The wording and diagrams are different. Answers to the notes questions and the EXTRA Questions come from his keys. Answers to the practice-sheet questions were worked out for this page, so they aren’t his official key. Some questions say “Written for this page”: they follow his notes and lessons, but they aren’t his questions. If you think an answer here is wrong, tap “I think the key is wrong on this one” under that question.</p>';
     paint(h);
-    on("review", openReview); on("more", moreToday); on("gonew", function () { startRound(9); });
+    on("review", openReview); on("more", moreToday); on("gonew", function () { startRound(11); });
     ROUNDS.forEach(function (R, r) { on("go" + r, function () { startRound(r); }); });
     on("tolog", function () { state.screen = "end"; save(); render(); window.scrollTo(0, 0); });
   }
