@@ -158,7 +158,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
 (function () {
   "use strict";
 
-  var UNITS = ["N/C", "V/m", "N", "V", "C", "J", "m", "m/s²", "m/s", "T", "A", "kg", "Hz", "°", "no unit"];
+  var UNITS = ["N/C", "V/m", "N", "V", "C", "J", "m", "cm", "m/s²", "m/s", "T", "A", "kg", "Hz", "°", "no unit"];
   var DIRS = ["left", "right", "up", "down"];
   var HINT_LABELS = ["What it's asking", "The idea", "The setup", "First step"];
   var SLIPS = ["concept", "setup", "algebra", "units", "direction"];
@@ -188,7 +188,11 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     { name: "Round 11: Hertz, and measuring the speed of EMR", set: "EMR, Topics 34-37 (phone)",
       blurb: "What he taught by November 17: Hertz's experiment, and Galileo's and Michelson's ways of timing light (notes pp. 75 and 77 to 79). His Quiz #12 covered it. Six multiple choice and two you work out: EMR EXTRA #23 and #28, the EMR Pre-Exam Review #3, his Smartboard example, the example in his notes, and three written from his lessons. About 15 minutes." },
     { name: "Round 12: refraction, total internal reflection and lenses", set: "EMR, Topics 38-40 (phone)",
-      blurb: "What he taught November 18 to 27: Snell's law, dispersion, the critical angle, and ray diagrams for converging and diverging lenses. Ten multiple choice and nine you work out, with the indices given in each question: his EMR Package pp. 75, 76 and 79, his Practice #12 (C39 and C40), EMR EXTRA #39 and #41, and six written from his notes. About 20 minutes." }
+      blurb: "What he taught November 18 to 27: Snell's law, dispersion, the critical angle, and ray diagrams for converging and diverging lenses. Ten multiple choice and nine you work out, with the indices given in each question: his EMR Package pp. 75, 76 and 79, his Practice #12 (C39 and C40), EMR EXTRA #39 and #41, and six written from his notes. About 20 minutes." },
+    { name: "Round 13: lens and mirror math, and diffraction", set: "EMR, Topics 40-43 (phone)",
+      blurb: "What he taught November 30 to December 4: the lens and mirror equations with his sign rules, Young's double slit, and diffraction gratings. Eight multiple choice and fifteen you work out on paper: his EMR Package pp. 83 to 87, 97 and 98, and six written from his notes and recordings. For the answers with a sign, type the size and pick the sign. About 30 minutes." },
+    { name: "Round 14: diploma answer format", set: "Diploma format (phone)",
+      blurb: "Three short momentum questions about entering an answer the way the diploma reads it: a leading zero counts as a digit, round once at the end, and scientific notation as a four-digit code. About 5 minutes." }
   ];
 
   var STEM12 = "An electron sits between two parallel plates 10.0 cm apart. The field between the plates is 2.50 x 10^3 N/C.";
@@ -1709,6 +1713,232 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
   ];
   R12_ITEMS.forEach(function (it) { ITEMS.push(it); });
 
+  // Round 13: Topics 40, 41 and 43, taught November 30 to December 4 (recordings z2X4DUeipn4 and 2KJsUEbvPZg,
+  // lens mathematics; emBw6K7aTVQ, curved mirrors; 8PKNY7HaawI, diffraction and interference). Sources: his EMR
+  // Package, Topic 40 Examples 1 to 3 (p. 83) and Practice #1 to #3 (p. 84; HW Check #12, handed in December 1),
+  // Topic 41 Example 1 (p. 85) and Practice #1, #3, #4 (p. 86) and #7 (p. 87), Topic 43 Examples 1 to 3 (p. 97)
+  // and Practice #1, #3 and #4 (p. 98; #5 and #6 are HW Check #14, due December 7, and are not used); six written
+  // from his notes pp. 82, 85, 93 and 95 to 96 and the recordings. His sign rules (notes pp. 85 and 93): f, do and
+  // di positive when real, negative when virtual; heights and m positive upright, negative inverted. His n for
+  // diffraction counts maxima from the central maximum, a minimum being a half (2nd order minimum: n = 1.5).
+  // Every number computed in code (pilot/round13-answers.py). The page checks the size of a number; the sign is
+  // its own chip on these cards.
+  var SIGNS = ["positive", "negative"];
+  var R13_ITEMS = [
+    { r: 12, src: "own", q: "40e", t: 40, kind: "Sign rules", easy: true, from: "his notes, p. 93, and his lens mathematics recording",
+      text: "Using his sign rules, a lens problem gives a negative image distance. The image is",
+      options: ["virtual", "real", "inverted", "smaller than the object"], answer: 0,
+      hints: ["His table has two groups. Distances (f, do, di) are signed by one thing; heights and m by another.",
+              "For f, do and di: positive means real, negative means virtual.",
+              "Upright or inverted comes from the sign of m or hi, not di.",
+              "So a negative di tells you one thing only. Which?"] },
+    { r: 12, src: "pkg", q: "40e1", page: 83, t: 40, kind: "Lens equation", srcLine: "His EMR Package · Topic 40, Example 1 · p. 83",
+      text: "A converging lens with a focal length of 24 cm is used to look at an insect 18 cm in front of it. Find the image distance, with its sign.",
+      value: 72, show: ["72", 0], units: ["cm"], dirs: SIGNS, dirLabel: "Sign", dir: "negative",
+      note: "He gets −72 cm in his recording: negative, so the image is virtual. Its magnification is +4.0, upright and four times bigger: a magnifying glass.",
+      hints: ["You have f and do. You want di.",
+              "1/f = 1/do + 1/di. A converging lens has a positive f, and the object is real, so do is positive.",
+              "1/di = 1/24 − 1/18. Then flip it over.",
+              "On the calculator: 24⁻¹ − 18⁻¹, then ⁻¹ again. Keep the sign it gives you."] },
+    { r: 12, src: "pkg", q: "40e2", page: 83, t: 40, kind: "Lens equation", srcLine: "His EMR Package · Topic 40, Example 2 · p. 83",
+      text: "An object 32 cm in front of a lens forms an image on a screen 8.0 cm from the lens. Find the focal length, with its sign.",
+      value: 6.4, show: ["6.4", 0], units: ["cm"], dirs: SIGNS, dirLabel: "Sign", dir: "positive",
+      note: "He gets +6.4 cm in his recording: a positive f is a converging lens. m = −0.25, so the image is inverted and a quarter the size.",
+      hints: ["An image on a screen tells you whether it is real or virtual.",
+              "On a screen means real, so di = +8.0 cm. The object is real too: do = +32 cm.",
+              "1/f = 1/32 + 1/8.0.",
+              "That gives 0.1563. It's 1/f, not f: flip it over."] },
+    { r: 12, src: "pkg", q: "40e3", page: 83, t: 40, kind: "Diverging lens", srcLine: "His EMR Package · Topic 40, Example 3 · p. 83",
+      text: "An object is placed 20 cm from a concave (diverging) lens with a focal length of 32 cm. Find the magnification, with its sign.",
+      value: 0.61538, show: ["0.62", 0], units: ["no unit"], dirs: SIGNS, dirLabel: "Sign", dir: "positive", tol: 0.02,
+      note: "He gets di = −12 cm and m = +0.62 in his recording: upright, smaller and virtual, as every diverging lens gives.",
+      hints: ["Two steps: the image distance first, then the magnification.",
+              "A diverging lens has a virtual focal point, so f = −32 cm. 1/di = 1/f − 1/do.",
+              "1/di = 1/(−32) − 1/20 gives di = −12.3 cm.",
+              "m = −di/do = −(−12.3)/20. Watch the two negatives."] },
+    { r: 12, src: "pkg", q: "40p1", page: 84, t: 40, kind: "Image height", srcLine: "His EMR Package · Topic 40, Practice #1 · p. 84",
+      text: "A 12.0 cm tall object is placed 15.0 cm in front of a converging lens with a focal length of 10.0 cm. Find the image height, with its sign.",
+      value: 24.0, show: ["24.0", 0], units: ["cm"], dirs: SIGNS, dirLabel: "Sign", dir: "negative",
+      note: "Worked for this page (it was HW Check #12, which he handed in December 1). di = +30.0 cm and m = −2.00: real, inverted and twice as tall.",
+      hints: ["You need di before you can get the height.",
+              "1/di = 1/10.0 − 1/15.0 gives di = +30.0 cm.",
+              "m = −di/do = −30.0/15.0 = −2.00.",
+              "hi = m × ho. A negative height means the image is inverted."] },
+    { r: 12, src: "pkg", q: "40p2", page: 84, t: 40, kind: "Diverging lens", srcLine: "His EMR Package · Topic 40, Practice #2 · p. 84",
+      text: "A 12.0 cm tall object is placed 15.0 cm in front of a diverging lens with a focal length of 10.0 cm. Find the image distance, with its sign.",
+      value: 6.00, show: ["6.00", 0], units: ["cm"], dirs: SIGNS, dirLabel: "Sign", dir: "negative",
+      note: "Worked for this page. m = +0.400 and hi = +4.80 cm: upright, smaller, virtual.",
+      hints: ["Same numbers as the last lens question, but a diverging lens.",
+              "A diverging lens has a negative focal length: f = −10.0 cm.",
+              "1/di = 1/(−10.0) − 1/15.0.",
+              "That's −0.1667. Flip it over and keep the sign."] },
+    { r: 12, src: "pkg", q: "40p3", page: 84, t: 40, kind: "Which lens", srcLine: "His EMR Package · Topic 40, Practice #3 · p. 84",
+      text: "A 10.0 cm tall upright object 5.00 cm from a lens makes an upright image 4.00 cm tall. Which lens is it, and what is its focal length?",
+      options: ["converging, f = +3.33 cm", "diverging, f = −3.33 cm", "converging, f = +1.43 cm", "diverging, f = −1.43 cm"], answer: 1,
+      note: "Worked for this page. m = +0.400 and di = −2.00 cm. The 1.43 cm options come from dropping the sign on di.",
+      hints: ["Start with the magnification: m = hi/ho.",
+              "m = 4.00/10.0 = +0.400. Then m = −di/do gives di = −0.400 × 5.00 = −2.00 cm.",
+              "1/f = 1/5.00 + 1/(−2.00).",
+              "That's −0.300, so f = −3.33 cm. A negative focal length means which kind of lens?"] },
+    { r: 12, src: "own", q: "41a", t: 41, kind: "Object at F", from: "his notes, p. 82, and his curved mirrors recording",
+      text: "An object is placed exactly at the focal point of a concave (converging) mirror. The image is",
+      options: ["larger, inverted and real", "larger, upright and virtual", "not formed: the reflected rays come out parallel", "smaller, upright and virtual"], answer: 2,
+      hints: ["Draw the ray from the top of the object parallel to the axis. It reflects back through F.",
+              "Now the ray through F. The object is sitting on F, so that ray can't be drawn the usual way.",
+              "Any ray from a point at F reflects back parallel to the axis.",
+              "Parallel rays never meet, and neither do their dotted extensions."] },
+    { r: 12, src: "pkg", q: "41e1", page: 85, t: 41, kind: "Convex mirror", srcLine: "His EMR Package · Topic 41, Example 1 · p. 85",
+      text: "A candle is placed 49 cm in front of a convex mirror with a radius of curvature of 70 cm. Find the image distance, with its sign.",
+      value: 20.4167, show: ["20.4", 0], units: ["cm"], dirs: SIGNS, dirLabel: "Sign", dir: "negative",
+      note: "He gets −20.4 cm and m = +0.417 in his recording: virtual, upright and smaller.",
+      hints: ["You're given the radius of curvature, not the focal length.",
+              "f is half of r, and a convex mirror is diverging, so f = −35 cm.",
+              "1/di = 1/(−35) − 1/49.",
+              "Flip it over and keep the sign."] },
+    { r: 12, src: "pkg", q: "41p1", page: 86, t: 41, kind: "Image height", srcLine: "His EMR Package · Topic 41, Practice #1 · p. 86",
+      text: "A 5.00 cm tall object is placed 10.0 cm in front of a converging mirror with a focal length of 8.00 cm. Find the image height, with its sign.",
+      value: 20.0, show: ["20.0", 0], units: ["cm"], dirs: SIGNS, dirLabel: "Sign", dir: "negative",
+      note: "Worked for this page. di = +40.0 cm and m = −4.00: real, inverted and four times as tall.",
+      hints: ["The mirror equations are the same as the lens equations.",
+              "1/di = 1/8.00 − 1/10.0 gives di = +40.0 cm.",
+              "m = −di/do = −4.00.",
+              "hi = m × ho = −4.00 × 5.00."] },
+    { r: 12, src: "pkg", q: "41p3", page: 86, t: 41, kind: "Magnification", srcLine: "His EMR Package · Topic 41, Practice #3 · p. 86",
+      text: "An object is placed 8.0 cm in front of a diverging mirror with a radius of curvature of 8.0 cm. Find the magnification, with its sign.",
+      value: 0.33333, show: ["0.33", 0], units: ["no unit"], dirs: SIGNS, dirLabel: "Sign", dir: "positive", tol: 0.02,
+      note: "Worked for this page. di = −2.7 cm: upright, a third the size, virtual.",
+      hints: ["Radius first: f is half of r, and diverging means negative.",
+              "f = −4.0 cm. 1/di = 1/(−4.0) − 1/8.0.",
+              "di = −2.67 cm.",
+              "m = −di/do = −(−2.67)/8.0."] },
+    { r: 12, src: "pkg", q: "41p4", page: 86, t: 41, kind: "Security mirror", srcLine: "His EMR Package · Topic 41, Practice #4 · p. 86",
+      text: "A store uses a diverging mirror with a radius of curvature of 1.00 m to watch for shoplifters. How tall is the image of a 1.80 m tall man standing 5.00 m in front of it? Give the sign too.",
+      value: 0.163636, show: ["1.64", -1], units: ["m"], dirs: SIGNS, dirLabel: "Sign", dir: "positive",
+      note: "Worked for this page. f = −0.500 m, di = −0.455 m, m = +0.0909: a small upright image, which is why stores use these mirrors.",
+      hints: ["Everything is in metres this time. Keep it that way.",
+              "f = −0.500 m (half the radius, negative for a diverging mirror).",
+              "1/di = 1/(−0.500) − 1/5.00 gives di = −0.455 m. Then m = −di/do.",
+              "hi = m × 1.80 m."] },
+    { r: 12, src: "pkg", q: "41p7", page: 87, t: 41, kind: "Which mirror", srcLine: "His EMR Package · Topic 41, Practice #7 · p. 87",
+      text: "A 3.0 cm tall object makes a virtual image 2.0 cm tall. The image is 2.50 cm from the mirror. Which mirror is it, and what is its focal length?",
+      options: ["concave (converging), f = +7.5 cm", "convex (diverging), f = −7.5 cm", "concave (converging), f = +1.5 cm", "convex (diverging), f = −1.5 cm"], answer: 1,
+      note: "Worked for this page. m = +0.667 and do = 3.75 cm. The 1.5 cm options come from dropping the sign on di.",
+      hints: ["Virtual means di is negative: di = −2.50 cm. A virtual image from a mirror is upright, so m is positive.",
+              "m = hi/ho = 2.0/3.0 = +0.667.",
+              "m = −di/do, so do = 2.50/0.667 = 3.75 cm. Then 1/f = 1/3.75 + 1/(−2.50).",
+              "A negative f means which kind of mirror?"] },
+    { r: 12, src: "own", q: "43a", t: 43, kind: "Young's experiment", easy: true, from: "his notes, p. 95, and his diffraction recording",
+      text: "Young's double-slit experiment showed that light",
+      options: ["is a wave, because it diffracts and interferes", "is a particle, because it lands as bright spots", "travels at a finite speed", "is made by accelerating charges"], answer: 0,
+      hints: ["What did Young see on the screen?",
+              "Bright and dark bands: constructive and destructive interference.",
+              "Particles going through two slits would make two bright patches, not a row of bands.",
+              "Diffraction and interference are things only waves do."] },
+    { r: 12, src: "own", q: "43b", t: 43, kind: "Counting n", easy: true, from: "his notes, p. 96, and his diffraction recording",
+      text: "In his diffraction equations, n is counted from the central maximum. What is n for the angle to the second order minimum?",
+      options: ["1", "1.5", "2", "2.5"], answer: 1,
+      hints: ["Sketch it: central maximum, then a dark spot, then a bright spot, then a dark spot.",
+              "The central maximum is 0 and the first order maximum is 1.",
+              "Each minimum sits halfway between two maxima.",
+              "The first minimum is at 0.5. The second one?"] },
+    { r: 12, src: "own", q: "43c", t: 43, kind: "Which equation", from: "his notes, p. 97, and his diffraction recording",
+      text: "When can you use λ = xd/(nl)?",
+      options: ["any time", "when the angle is under about 10°; his check is that l is more than 10 times x", "only for a diffraction grating", "only when measuring from the central maximum"], answer: 1,
+      note: "λ = d sin θ / n always works, but only with θ measured from the central maximum.",
+      hints: ["One of his two equations is exact. The other is an approximation.",
+              "λ = xd/(nl) is the approximation. It works well only for small angles.",
+              "He gives a rule of thumb so you don't have to find the angle every time.",
+              "Compare l with x."] },
+    { r: 12, src: "pkg", q: "43e1", page: 97, t: 43, kind: "Double slit", srcLine: "His EMR Package · Topic 43, Example 1 · p. 97",
+      text: "Light of one colour shines through two slits 0.15 mm apart. The third order bright spot is 9.5 mm from the central spot on a screen 90 cm from the slits. Find the wavelength.",
+      value: 5.27778e-7, show: ["5.28", -7], units: ["m"],
+      note: "He does this one in his recording. The rule of thumb holds: 0.90 m is more than 10 × 0.0095 m.",
+      hints: ["You have x and l, not an angle. Check his rule of thumb first.",
+              "λ = xd/(nl). Third order bright spot from the central one: n = 3.",
+              "Everything in metres: x = 9.5 × 10⁻³ m, d = 0.15 × 10⁻³ m, l = 0.90 m.",
+              "(9.5 × 10⁻³)(0.15 × 10⁻³) ÷ (3 × 0.90)."] },
+    { r: 12, src: "pkg", q: "43e2", page: 97, t: 43, kind: "Double slit, two steps", srcLine: "His EMR Package · Topic 43, Example 2 · p. 97",
+      text: "Light of wavelength 589 nm shines through two slits. The second dark fringe is at 15.0° from the central bright fringe. At what angle is the third order maximum?",
+      value: 31.174, show: ["31.2", 0], units: ["°"],
+      note: "He gets 31° in his recording, by finding d first (3.41 × 10⁻⁶ m).",
+      hints: ["You can't go straight there. Find the slit spacing d from the dark fringe first.",
+              "λ = d sin θ / n, with n = 1.5 for the second dark fringe.",
+              "d = 1.5 × 589 × 10⁻⁹ ÷ sin 15.0° = 3.41 × 10⁻⁶ m.",
+              "Same d, now n = 3: sin θ = 3 × 589 × 10⁻⁹ ÷ d."] },
+    { r: 12, src: "pkg", q: "43e3", page: 97, t: 43, kind: "Diffraction grating", srcLine: "His EMR Package · Topic 43, Example 3 · p. 97",
+      text: "Light shines through a diffraction grating with 10 000 lines/cm. The first order maximum is at 32° from the central maximum. Find the wavelength.",
+      value: 5.29919e-7, show: ["5.30", -7], units: ["m"],
+      note: "He does this one in his recording: lines per centimetre turned into centimetres per line, then metres.",
+      hints: ["A grating tells you lines per length. d is the length per line.",
+              "d = 1 ÷ 10 000 lines/cm = 1.0 × 10⁻⁴ cm = 1.0 × 10⁻⁶ m.",
+              "You have the angle, so use λ = d sin θ / n with n = 1.",
+              "(1.0 × 10⁻⁶) sin 32° ÷ 1."] },
+    { r: 12, src: "pkg", q: "43p1", page: 98, t: 43, kind: "Between two maxima", srcLine: "His EMR Package · Topic 43, Practice #1 · p. 98",
+      text: "Two slits are 2.00 × 10⁻⁵ m apart. The distance between the third and fourth order maxima, on the same side, is 3.00 × 10⁻² m, and the screen is 165 cm away. Find the wavelength.",
+      value: 3.63636e-7, show: ["3.64", -7], units: ["m"],
+      note: "Worked for this page. The rule of thumb holds: 1.65 m is more than 10 × 0.0300 m.",
+      hints: ["x doesn't have to start at the central maximum, as long as n matches it.",
+              "From the third to the fourth maximum is one step: n = 1.",
+              "λ = xd/(nl), with l = 1.65 m.",
+              "(3.00 × 10⁻²)(2.00 × 10⁻⁵) ÷ (1 × 1.65)."] },
+    { r: 12, src: "pkg", q: "43p3", page: 98, t: 43, kind: "Grating spacing", srcLine: "His EMR Package · Topic 43, Practice #3 · p. 98",
+      text: "How far apart are the slits of a diffraction grating if the third order maximum is at 25.0° from the central maximum with light of wavelength 630 nm?",
+      value: 4.47212e-6, show: ["4.47", -6], units: ["m"],
+      note: "Worked for this page.",
+      hints: ["You have the angle from the central maximum, so use the exact equation.",
+              "λ = d sin θ / n. Rearrange for d.",
+              "d = nλ / sin θ, with n = 3 and λ = 630 × 10⁻⁹ m.",
+              "3 × 630 × 10⁻⁹ ÷ sin 25.0°."] },
+    { r: 12, src: "pkg", q: "43p4", page: 98, t: 43, kind: "Slit spacing from a minimum", srcLine: "His EMR Package · Topic 43, Practice #4 · p. 98",
+      text: "Light of wavelength 530 nm shines on two slits. The angle from the central maximum to the second order minimum is 16.0°. Find the distance between the slits.",
+      value: 2.88422e-6, show: ["2.88", -6], units: ["m"],
+      note: "Worked for this page.",
+      hints: ["A minimum, so n is a half.",
+              "Second order minimum: n = 1.5.",
+              "d = nλ / sin θ.",
+              "1.5 × 530 × 10⁻⁹ ÷ sin 16.0°."] },
+    { r: 12, src: "own", q: "43d", t: 43, kind: "White light through a grating", from: "his diffraction recording",
+      text: "White light passes through a diffraction grating. In each first order spectrum, the colour closest to the central maximum is",
+      options: ["red", "green", "violet", "white"], answer: 2,
+      hints: ["Each colour has its own wavelength, so each lands at its own x.",
+              "λ = xd/(nl): with the same d, n and l, x goes up with λ.",
+              "Which colour has the shortest wavelength?",
+              "He points out it's the reverse of a prism, where violet bends the most."] }
+  ];
+  R13_ITEMS.forEach(function (it) { ITEMS.push(it); });
+
+  // Round 14: the diploma's answer format (Ace, December 3). Physics 30 Information Bulletin 2026-2027: a
+  // leading zero counts as a digit (p. 57), and some numerical responses are a scientific-notation code (p. 51).
+  // Mr. Dickie's Vretta practice solutions (d7bcr2QEz2U, about 40 minutes in) show the double-rounding slip.
+  // Momentum (Topic 15), so these are review: not in CURRENT and not in the EMR pre-test run.
+  var R14_ITEMS = [
+    { r: 13, src: "fmt", q: "1", t: 15, kind: "Three-digit answer", srcLine: "Written for this page from the Physics 30 Information Bulletin, p. 57, and his Vretta solutions video · Topic 15",
+      text: "A 1.50 kg cart moving east at 0.880 m/s hits a stationary 0.400 kg cart and they stick together. Find their speed afterward. (Record your three-digit answer.)",
+      value: 0.69, show: ["0.69", 0], units: ["m/s"], tol: 0.001,
+      note: "0.6947 is 0.69 to three digits: the leading zero counts as a digit. Rounding twice (0.6947 to 0.695 to 0.70) gives the wrong answer; it's the slip he corrects at the end of his Vretta solutions video.",
+      hints: ["Momentum before = momentum after, and the carts move off together.",
+              "1.50 × 0.880 = (1.50 + 0.400) v.",
+              "v = 0.6947 m/s. Now the format: on the diploma, 0.69 is a three-digit answer.",
+              "Round once, straight from 0.6947. Don't round to 0.695 first."] },
+    { r: 13, src: "fmt", q: "2", t: 15, kind: "Scientific-notation code", srcLine: "Written for this page from the Physics 30 Information Bulletin, p. 51 · Topic 15",
+      text: "A 2.70 g ping-pong ball moves at 6.00 m/s. Its momentum is a.bc × 10⁻ᵈ kg·m/s. Record the four digits a, b, c and d, in that order.",
+      value: 1622, show: ["1622", 0], units: ["no unit"], unitLabel: "(four digits)", tol: 0.00001,
+      note: "p = 0.00270 kg × 6.00 m/s = 0.0162 = 1.62 × 10⁻² kg·m/s, so a = 1, b = 6, c = 2, d = 2. The mass has to be in kilograms first.",
+      hints: ["Grams to kilograms first.",
+              "2.70 g = 2.70 × 10⁻³ kg. p = mv.",
+              "p = 0.0162 kg·m/s. Write it as a.bc × 10⁻ᵈ.",
+              "1.62 × 10⁻²: the digits are 1, 6, 2 and the exponent's 2."] },
+    { r: 13, src: "fmt", q: "3", t: 15, kind: "Two-digit answer", srcLine: "Written for this page from the Physics 30 Information Bulletin, p. 57, and his Vretta solutions video · Topic 15",
+      text: "A 2.0 kg cart moving at 4.2 m/s hits a stationary 1.3 kg cart and they stick together. Find their speed afterward. (Record your two-digit answer.)",
+      value: 2.5, show: ["2.5", 0], units: ["m/s"], tol: 0.001,
+      note: "8.4 ÷ 3.3 = 2.545, which is 2.5 to two digits. Rounding to 2.55 first and then to 2.6 is the double-rounding slip.",
+      hints: ["They stick together, so they move off at one speed.",
+              "2.0 × 4.2 = (2.0 + 1.3) v.",
+              "v = 2.545 m/s. Two digits.",
+              "Round once: look only at the digit after the 5."] }
+  ];
+  R14_ITEMS.forEach(function (it) { ITEMS.push(it); });
+
   ITEMS.forEach(function (it) {
     if (!it.src) it.src = it.r === 0 ? "ws" : "notes";
     if (!it.t) it.t = 21;
@@ -1815,7 +2045,23 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     lensReal:  ["2MgLx4V3xiU", 720,  "Topic 40: Lens ray diagrams (real or virtual)"],
     lensMid:   ["2MgLx4V3xiU", 1000, "Topic 40: Lens ray diagrams (object between F and 2F: the projector)"],
     lensIn:    ["2MgLx4V3xiU", 1380, "Topic 40: Lens ray diagrams (object inside F: the magnifying glass)"],
-    lensDiv:   ["2MgLx4V3xiU", 1745, "Topic 40: Lens ray diagrams (a diverging lens: smaller, upright, virtual every time)"]
+    lensDiv:   ["2MgLx4V3xiU", 1745, "Topic 40: Lens ray diagrams (a diverging lens: smaller, upright, virtual every time)"],
+    lensSigns: ["z2X4DUeipn4", 243,  "Topic 40: Lens mathematics (the sign table)"],
+    lensEx1:   ["z2X4DUeipn4", 481,  "Topic 40: Lens mathematics (Example 1: the insect, di = −72 cm)"],
+    lensEx2:   ["2KJsUEbvPZg", 0,    "Topic 40: Lens mathematics, continued (Example 2: image on a screen)"],
+    lensEx3:   ["2KJsUEbvPZg", 300,  "Topic 40: Lens mathematics, continued (Example 3: a concave lens)"],
+    lensHt:    ["2KJsUEbvPZg", 240,  "Topic 40: Lens mathematics, continued (negative m and hi: inverted)"],
+    mirAtF:    ["emBw6K7aTVQ", 362,  "Topic 41: Curved mirrors (object at the focal point: no image)"],
+    mirSigns:  ["emBw6K7aTVQ", 722,  "Topic 41: Curved mirrors (the sign rules, same as lenses)"],
+    mirEx:     ["emBw6K7aTVQ", 841,  "Topic 41: Curved mirrors (Example 1: the convex mirror, f = −35 cm)"],
+    difWave:   ["8PKNY7HaawI", 182,  "Topic 43: Diffraction (Young's two slits and the bright and dark bands)"],
+    difN:      ["8PKNY7HaawI", 844,  "Topic 43: Diffraction (counting n: a minimum is a half)"],
+    difThumb:  ["8PKNY7HaawI", 1081, "Topic 43: Diffraction (his rule of thumb: l more than 10 times x)"],
+    difEx1:    ["8PKNY7HaawI", 1202, "Topic 43: Diffraction (Example 1: third order bright spot)"],
+    difEx2:    ["8PKNY7HaawI", 1507, "Topic 43: Diffraction (Example 2: find d first, then the angle)"],
+    difGrat:   ["8PKNY7HaawI", 1621, "Topic 43: Diffraction (Example 3: a grating, lines per cm to d)"],
+    difWhite:  ["8PKNY7HaawI", 2161, "Topic 43: Diffraction (white light: violet closest, the reverse of a prism)"],
+    momFmt:    ["d7bcr2QEz2U", 2280, "Momentum and Impulse Vretta practice solutions (the rounding slip on question 10)"]
   };
   var VMAP = {
     ws1: "point", ws3: "point", ws5: "fq", ws7: "fq", ws8: "net", ws9: "net", ws10: "plates", ws12a: "plates", ws12b: "fq", ws12c: "accel",
@@ -1839,7 +2085,11 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     own34h: "hertz", own36a: "galileo", eextra23: "mich", eprerev3: "michTime", sbm1: "michTime", nex79: "michTime", own36b: "michMore",
     own38a: "refrWhat", pq12mc1: "refrIdx", pkg38e1: "refrRuby", own38b: "refrDisp", pkg38e2: "refrIce", pkg38p4: "refrSnell", pkg38p6: "refrSnell",
     pkg38p8: "refrIdx", pq12nr1: "refrSnell", pq12nr3: "refrDisp", own39a: "tirHow", pq12nr2: "tirCalc", pkg39p2: "tirZircon", eextra39: "tirDiff",
-    own40a: "lensFar", own40b: "lensMid", eextra41: "lensIn", own40c: "lensDiv", own40d: "lensReal"
+    own40a: "lensFar", own40b: "lensMid", eextra41: "lensIn", own40c: "lensDiv", own40d: "lensReal",
+    own40e: "lensSigns", pkg40e1: "lensEx1", pkg40e2: "lensEx2", pkg40e3: "lensEx3", pkg40p1: "lensHt", pkg40p2: "lensEx3", pkg40p3: "lensSigns",
+    own41a: "mirAtF", pkg41e1: "mirEx", pkg41p1: "mirSigns", pkg41p3: "mirEx", pkg41p4: "mirEx", pkg41p7: "mirSigns",
+    own43a: "difWave", own43b: "difN", own43c: "difThumb", pkg43e1: "difEx1", pkg43e2: "difEx2", pkg43e3: "difGrat", pkg43p1: "difN",
+    pkg43p3: "difGrat", pkg43p4: "difEx2", own43d: "difWhite", fmt1: "momFmt", fmt3: "momFmt"
   };
   ITEMS.forEach(function (it) { if (VMAP[it.id]) it.v = V[VMAP[it.id]]; });
 
@@ -1847,23 +2097,25 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
   var SESSION = 4;            // cards in a daily review: one easy opener, two mixed, one paper problem
   var EXTRA = 2;              // cards added by "Two more"
   var GAPS = [2, 4, 7];       // days until an item returns after 1, 2, 3 first-time-right answers in a row
-  var TOPIC_ORDER = [38, 39, 40, 34, 36, 31, 30, 29, 28, 27, 26, 25, 24, 33, 32, 23, 21, 20, 22, 19, 18];
+  var TOPIC_ORDER = [40, 41, 43, 38, 39, 34, 36, 31, 30, 29, 28, 27, 26, 25, 24, 33, 32, 23, 21, 20, 22, 19, 18, 15];
   // The unit he is teaching now. Outside a pre-test run, each day's new cards start with the next new
   // question from each of these topics (once taught) and its next new paper question; the older
   // topics follow, one question each, with a different topic leading each day.
-  var CURRENT = [38, 39, 40];
+  var CURRENT = [40, 41, 43];
   // Before a unit test the daily review leads with that unit: the unit's rounds (TEST_FROM_ROUND and
   // after, counted from 0) are dealt first, in the order he taught them, and a due question from the
   // unit (topics TEST_UNIT_FROM and up) comes before an older one. After the test the normal rotation
   // takes over again. Used for the Magnetism test (November 12: rounds from 6, topics from 24).
   // Set for the EMR unit test: TEST_DAY stays null until the date is posted; then it is the one line to
   // change, e.g. dayNum(new Date(2026, 11, 10).getTime()) for Thursday, December 10 (months count from 0).
-  var TEST_DAY = null;
+  var TEST_DAY = dayNum(new Date(2026, 11, 10).getTime()); // Thursday, December 10 (post of December 4)
   var TEST_FROM_ROUND = 9;   // Round 10 on: the EMR rounds
+  var TEST_LAST_ROUND = 13;  // up to Round 13; Round 14 (answer format, momentum) is not part of the EMR run
   var TEST_UNIT_FROM = 34;   // Topic 34 on: the EMR unit
   var TEST_NAME = "EMR unit test";
   function preTest() { return TEST_DAY !== null && today() <= TEST_DAY; }
-  function unitRank(it) { return it.r >= TEST_FROM_ROUND ? 0 : (it.t >= TEST_UNIT_FROM ? 1 : 2); }
+  function inTestRounds(it) { return it.r >= TEST_FROM_ROUND && it.r < TEST_LAST_ROUND && it.t >= TEST_UNIT_FROM; }
+  function unitRank(it) { return inTestRounds(it) ? 0 : (it.t >= TEST_UNIT_FROM ? 1 : 2); }
   function testDayText() { var d = new Date(TEST_DAY * 864e5); d = new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
     return d.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" }); }
 
@@ -1924,6 +2176,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
   function isMC(it) { return !!it.options; }
   function answerHtml(it) {
     if (isMC(it)) return LETTERS[it.answer] + ". " + fmt(it.options[it.answer]);
+    if (it.dirs) return (it.dir === "negative" ? "−" : "+") + sci(it.show) + " " + esc(it.unitLabel || it.units[0]);
     return sci(it.show) + " " + esc(it.unitLabel || it.units[0]) + (it.dir ? ", " + it.dir : "");
   }
   function ymd(ms) {
@@ -1960,6 +2213,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     if (s === "nex") return "notes example p." + it.q;
     if (s === "pkg") return "package " + it.q;
     if (s === "pq12") return "practice12 " + it.q;
+    if (s === "fmt") return "format " + it.q;
     return "sheet " + (it.t === 23 ? "T23 " : "") + it.q;
   }
 
@@ -1995,7 +2249,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     if (preTest()) {
       // Before the unit test: the unit's rounds first, in the order he taught them, then the rotation.
       var lastRounds = [];
-      Object.keys(byTopic).forEach(function (tp) { byTopic[tp] = byTopic[tp].filter(function (it) { if (it.r >= TEST_FROM_ROUND) { lastRounds.push(it); return false; } return true; }); });
+      Object.keys(byTopic).forEach(function (tp) { byTopic[tp] = byTopic[tp].filter(function (it) { if (inTestRounds(it)) { lastRounds.push(it); return false; } return true; }); });
       lastRounds.sort(function (a, b) { return IDX[a.id] - IDX[b.id]; });
       freshList = lastRounds;
       var stable = function (list) { return list.map(function (it, k) { return [unitRank(it), k, it]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }); };
@@ -2092,7 +2346,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
       var v = parseEntry(st);
       if (!isFinite(v)) { st.err = "Enter a number first."; return render(); }
       if (!st.unit) { st.err = "Pick a unit."; return render(); }
-      if (it.dir && !st.dir) { st.err = "Pick a direction."; return render(); }
+      if (it.dir && !st.dir) { st.err = it.dirLabel ? "Pick a sign." : "Pick a direction."; return render(); }
       st.err = "";
       var numOk = Math.abs(v - it.value) / it.value <= (it.tol || TOL);
       var unitOk = it.units.indexOf(st.unit) >= 0;
@@ -2233,8 +2487,9 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
       h += "</div><p>Nothing left to review today.</p>";
     }
     h += '<p class="muted small">Review sessions in the last 7 days: ' + week + ".</p>";
-    if (preTest()) h += '<p class="small"><strong>' + esc(TEST_NAME) + " " + esc(testDayText()) + '.</strong> Until then, today’s review leads with this unit’s questions, in the order he taught them. Rounds ' + (TEST_FROM_ROUND + 1) + " to " + ROUNDS.length + ' below are the whole unit; do the ones you haven’t finished if you want the full set before the test.</p>';
-    else if (roundDone(11) < roundIdx(11).length) h += '<p class="small"><strong>New: refraction and lenses.</strong> Round 12 is what he taught November 18 to 27: Snell’s law, the critical angle and lens ray diagrams. Today’s review now starts with it; the full round is about 20 minutes in one sitting.</p><button class="ghost" id="gonew" type="button">' + (roundDone(11) > 0 ? "Carry on with Round 12" : "Start Round 12") + "</button>";
+    if (preTest()) h += '<p class="small"><strong>' + esc(TEST_NAME) + " " + esc(testDayText()) + '.</strong> Until then, today’s review leads with this unit’s questions, in the order he taught them. Rounds ' + (TEST_FROM_ROUND + 1) + " to " + TEST_LAST_ROUND + ' below are the whole unit; do the ones you haven’t finished if you want the full set before the test.</p>' +
+      (roundDone(12) < roundIdx(12).length ? '<p class="small"><strong>Newest: Round 13.</strong> Lens and mirror math and diffraction, from November 30 to December 4. The daily review gets to it last, so it’s worth doing the round in one sitting before Thursday: about 30 minutes, with paper and your data booklet.</p><button class="ghost" id="gonew" type="button">' + (roundDone(12) > 0 ? "Carry on with Round 13" : "Start Round 13") + "</button>" : "");
+    else if (roundDone(12) < roundIdx(12).length) h += '<p class="small"><strong>New: lens and mirror math, and diffraction.</strong> Round 13 is what he taught November 30 to December 4. Today’s review now starts with it; the full round is about 30 minutes in one sitting.</p><button class="ghost" id="gonew" type="button">' + (roundDone(12) > 0 ? "Carry on with Round 13" : "Start Round 13") + "</button>";
     h += "</div>";
 
     h += '<h2 class="sub">Practice rounds</h2>';
@@ -2248,7 +2503,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     h += '<p class="muted small">If you get one wrong, you get a hint instead of the answer. You can ask for more hints, one at a time. Your answers stay on this phone unless you copy them.</p>';
     h += '<p class="muted small">The numbers and question numbers match Mr. Dickie’s sheets, so you can find each question on your own copy. The wording and diagrams are different. Answers to the notes questions and the EXTRA Questions come from his keys. Answers to the practice-sheet questions were worked out for this page, so they aren’t his official key. Some questions say “Written for this page”: they follow his notes and lessons, but they aren’t his questions. If you think an answer here is wrong, tap “I think the key is wrong on this one” under that question.</p>';
     paint(h);
-    on("review", openReview); on("more", moreToday); on("gonew", function () { startRound(11); });
+    on("review", openReview); on("more", moreToday); on("gonew", function () { startRound(12); });
     ROUNDS.forEach(function (R, r) { on("go" + r, function () { startRound(r); }); });
     on("tolog", function () { state.screen = "end"; save(); render(); window.scrollTo(0, 0); });
   }
@@ -2301,7 +2556,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
              "</div><p class=\"muted small\" style=\"margin-top:6px\">If your answer isn’t in scientific notation, leave the second box empty.</p></div>";
         h += '<div><span class="lab">Unit</span><div class="chips" id="units">' + UNITS.map(function (u) {
                return '<button type="button" class="chip' + (u === "no unit" ? " word" : "") + '" data-u="' + esc(u) + '" aria-pressed="' + (st.unit === u) + '">' + esc(u) + "</button>"; }).join("") + "</div></div>";
-        if (it.dir) h += '<div><span class="lab">Direction</span><div class="chips" id="dirs">' + DIRS.map(function (d) {
+        if (it.dir) h += '<div><span class="lab">' + (it.dirLabel || "Direction") + '</span><div class="chips" id="dirs">' + (it.dirs || DIRS).map(function (d) {
                return '<button type="button" class="chip word" data-d="' + d + '" aria-pressed="' + (st.dir === d) + '">' + d + "</button>"; }).join("") + "</div></div>";
       }
       if (st.err) h += '<p class="err" role="alert">' + esc(st.err) + "</p>";
@@ -2312,7 +2567,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
         if (!mc && st.parts) h += '<div class="parts">' +
              "<span>Number: " + (st.parts.num ? "matches" : "doesn’t match") + "</span>" +
              "<span>Unit: " + (st.parts.unit ? "matches" : "doesn’t match") + "</span>" +
-             (it.dir ? "<span>Direction: " + (st.parts.dir ? "matches" : "doesn’t match") + "</span>" : "") + "</div>";
+             (it.dir ? "<span>" + (it.dirLabel || "Direction") + ": " + (st.parts.dir ? "matches" : "doesn’t match") + "</span>" : "") + "</div>";
         h += "</div>";
       }
       h += hintsHtml(it, st, true);
