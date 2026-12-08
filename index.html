@@ -192,7 +192,9 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     { name: "Round 13: lens and mirror math, and diffraction", set: "EMR, Topics 40-43 (phone)",
       blurb: "What he taught November 30 to December 4: the lens and mirror equations with his sign rules, Young's double slit, and diffraction gratings. Eight multiple choice and fifteen you work out on paper: his EMR Package pp. 83 to 87, 97 and 98, and six written from his notes and recordings. For the answers with a sign, type the size and pick the sign. About 30 minutes." },
     { name: "Round 14: diploma answer format", set: "Diploma format (phone)",
-      blurb: "Three short momentum questions about entering an answer the way the diploma reads it: a leading zero counts as a digit, round once at the end, and scientific notation as a four-digit code. About 5 minutes." }
+      blurb: "Three short momentum questions about entering an answer the way the diploma reads it: a leading zero counts as a digit, round once at the end, and scientific notation as a four-digit code. About 5 minutes." },
+    { name: "Round 15: his EMR review questions", set: "EMR EXTRA review (phone)",
+      blurb: "Six of his EMR EXTRA Questions that weren't on this page yet, with his numbers: #15, #16, #22, #25, #33 and #35. He often puts his review questions on the test word for word. Four multiple choice and two you work out. About 10 minutes." }
   ];
 
   var STEM12 = "An electron sits between two parallel plates 10.0 cm apart. The field between the plates is 2.50 x 10^3 N/C.";
@@ -1939,6 +1941,62 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
   ];
   R14_ITEMS.forEach(function (it) { ITEMS.push(it); });
 
+  // Round 15: his EMR EXTRA questions not yet on the page that a phone can show (December 8, for the EMR
+  // test on December 10). His tests lift about half their items word for word from his review material
+  // (pilot/test-patterns.md), so his numbers and options are kept and only the wording is changed. Key: his
+  // EXTRA QUESTIONS ANSWER KEY (#15 C, #16 C, #22 A, #25 3.00, #33 C, #35 1.21); numbers in pilot/round15-answers.py.
+  // Left off: #10, #19 and #21 (already here as notes #97, #102 and #105), #14 (his key: "not covered until
+  // next unit"), #3, #11, #12 and #20 (energy levels and photon energy), #4 (graph only), #6 (key disagreement).
+  var S_MRI = "MRI: a hydrogen atom placed in a magnetic field absorbs EMR in the radio range, and the frequency it absorbs depends on the field strength. A graph of the frequency absorbed (in MHz, up the side) against the magnetic field strength (in T, along the bottom) is a straight line rising to the right. The slope of that line is called the gyromagnetic ratio.";
+  var R15_ITEMS = [
+    { r: 14, src: "eextra", q: "33", page: 13, t: 34, kind: "The one thing that stays the same", easy: true,
+      text: "For electromagnetic waves, which of these has the same value for every wave?",
+      options: ["λ", "f", "fλ", "f / λ"], answer: 2,
+      hints: ["All EMR travels through a vacuum at one speed.",
+              "The universal wave equation: c = fλ.",
+              "Wavelength and frequency both change from one type of EMR to the next.",
+              "Which option is equal to c?"] },
+    { r: 14, src: "eextra", q: "22", page: 9, t: 34, kind: "Fields from household AC",
+      text: "The electricity in a house gives off very weak electromagnetic radiation. Researchers studying its effect on living tissue are studying",
+      options: ["a changing electric field and a changing magnetic field", "a changing electric field and a constant magnetic field", "a constant electric field and a changing magnetic field", "a constant electric field and a constant magnetic field"], answer: 0,
+      hints: ["Household electricity is AC: the charges swing back and forth 60 times a second.",
+              "Charges that keep changing direction are accelerating.",
+              "Accelerating charges give off EMR, and EMR needs both fields to be changing.",
+              "Which option has both fields changing?"] },
+    { r: 14, src: "eextra", q: "15", page: 6, t: 34, kind: "Why X-rays do damage",
+      text: "X-rays can damage living things because of their",
+      options: ["high speed", "small mass", "short wavelength", "high radioactivity"], answer: 2,
+      hints: ["Rule out the options that aren't true of X-rays at all, or are true of every type of EMR.",
+              "Every type of EMR travels at the same speed, so speed can't make X-rays special.",
+              "EMR has no mass, and X-rays aren't radioactive: they come from fast electrons slowing down, not from nuclei.",
+              "What's left is the one thing that puts X-rays near the top of the spectrum."] },
+    { r: 14, src: "eextra", q: "16", page: 7, t: 34, kind: "Units of a slope", stem: S_MRI,
+      text: "The units of the gyromagnetic ratio are",
+      options: ["T / MHz", "T / s", "1 / (T·s)", "T·MHz"], answer: 2,
+      note: "Slope = rise ÷ run = MHz ÷ T. The M is just a number (10⁶), and Hz is 1/s, so the unit is 1/(T·s).",
+      hints: ["The slope of a graph is rise over run.",
+              "Rise is up the side (frequency, MHz). Run is along the bottom (field strength, T).",
+              "So the slope is in MHz per T. Hertz means cycles per second: 1/s.",
+              "MHz / T is (1/s) / T. Which option is that?"] },
+    { r: 14, src: "eextra", q: "25", page: 10, t: 34, kind: "Speed of any EMR", easy: true,
+      text: "An electromagnetic wave has a frequency of 2.00 × 10²⁴ Hz. Find its speed in a vacuum. (On his sheet you record b in b × 10ʷ m/s, to three digits.)",
+      value: 3.00e8, show: ["3.00", 8], units: ["m/s"],
+      note: "Every type of EMR travels at c = 3.00 × 10⁸ m/s in a vacuum, whatever its frequency. His key records b = 3.00.",
+      hints: ["The frequency is there to tempt you.",
+              "Does the speed of EMR in a vacuum depend on its frequency?",
+              "No: all EMR travels at the same speed in a vacuum.",
+              "It's the speed of light, from the data booklet."] },
+    { r: 14, src: "eextra", q: "35", page: 14, t: 34, kind: "Frequency to wavelength",
+      text: "An ultraviolet source gives off EMR with a frequency of 2.47 × 10¹⁵ Hz. Find its wavelength. (On his sheet you record b in b × 10⁻ʷ m, to three digits.)",
+      value: 1.21457e-7, show: ["1.21", -7], units: ["m"],
+      note: "λ = c / f = 3.00 × 10⁸ ÷ 2.47 × 10¹⁵ = 1.21 × 10⁻⁷ m. His key records b = 1.21.",
+      hints: ["Frequency given, wavelength wanted.",
+              "c = fλ, rearranged.",
+              "λ = c / f, with c = 3.00 × 10⁸ m/s.",
+              "3.00 × 10⁸ ÷ 2.47 × 10¹⁵. Subtract the exponents: 8 − 15."] }
+  ];
+  R15_ITEMS.forEach(function (it) { ITEMS.push(it); });
+
   ITEMS.forEach(function (it) {
     if (!it.src) it.src = it.r === 0 ? "ws" : "notes";
     if (!it.t) it.t = 21;
@@ -2089,7 +2147,8 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     own40e: "lensSigns", pkg40e1: "lensEx1", pkg40e2: "lensEx2", pkg40e3: "lensEx3", pkg40p1: "lensHt", pkg40p2: "lensEx3", pkg40p3: "lensSigns",
     own41a: "mirAtF", pkg41e1: "mirEx", pkg41p1: "mirSigns", pkg41p3: "mirEx", pkg41p4: "mirEx", pkg41p7: "mirSigns",
     own43a: "difWave", own43b: "difN", own43c: "difThumb", pkg43e1: "difEx1", pkg43e2: "difEx2", pkg43e3: "difGrat", pkg43p1: "difN",
-    pkg43p3: "difGrat", pkg43p4: "difEx2", own43d: "difWhite", fmt1: "momFmt", fmt3: "momFmt"
+    pkg43p3: "difGrat", pkg43p4: "difEx2", own43d: "difWhite", fmt1: "momFmt", fmt3: "momFmt",
+    eextra33: "emrWaveEq", eextra22: "emrChange", eextra15: "emrXray", eextra25: "emrWaveEq", eextra35: "emrWaveEq"
   };
   ITEMS.forEach(function (it) { if (VMAP[it.id]) it.v = V[VMAP[it.id]]; });
 
@@ -2113,8 +2172,20 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
   var TEST_LAST_ROUND = 13;  // up to Round 13; Round 14 (answer format, momentum) is not part of the EMR run
   var TEST_UNIT_FROM = 34;   // Topic 34 on: the EMR unit
   var TEST_NAME = "EMR unit test";
+  var TEST_ALSO_ROUNDS = [14]; // Round 15 (his EMR EXTRA review questions) is part of the EMR run too
+  // Ace, December 8: for the last two days before the EMR test, the new cards lead with Round 15's
+  // multiple choice (his review questions, the likeliest test items) and Round 13 (the newest lessons),
+  // instead of the taught order. Rank: 0 Round 15 multiple choice; 1 Round 13;
+  // 2 the rest of Round 15; 3 Rounds 10 to 12 in taught order. Empty list = taught order only.
+  var TEST_LEAD = [14, 12];
   function preTest() { return TEST_DAY !== null && today() <= TEST_DAY; }
-  function inTestRounds(it) { return it.r >= TEST_FROM_ROUND && it.r < TEST_LAST_ROUND && it.t >= TEST_UNIT_FROM; }
+  function inTestRounds(it) { return ((it.r >= TEST_FROM_ROUND && it.r < TEST_LAST_ROUND) || TEST_ALSO_ROUNDS.indexOf(it.r) >= 0) && it.t >= TEST_UNIT_FROM; }
+  function leadRank(it) {
+    if (!TEST_LEAD.length) return 0;
+    if (it.r === TEST_LEAD[0]) return isMC(it) ? 0 : 2;
+    if (TEST_LEAD.indexOf(it.r) >= 0) return 1;
+    return 3;
+  }
   function unitRank(it) { return inTestRounds(it) ? 0 : (it.t >= TEST_UNIT_FROM ? 1 : 2); }
   function testDayText() { var d = new Date(TEST_DAY * 864e5); d = new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
     return d.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" }); }
@@ -2250,7 +2321,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
       // Before the unit test: the unit's rounds first, in the order he taught them, then the rotation.
       var lastRounds = [];
       Object.keys(byTopic).forEach(function (tp) { byTopic[tp] = byTopic[tp].filter(function (it) { if (inTestRounds(it)) { lastRounds.push(it); return false; } return true; }); });
-      lastRounds.sort(function (a, b) { return IDX[a.id] - IDX[b.id]; });
+      lastRounds.sort(function (a, b) { return leadRank(a) - leadRank(b) || IDX[a.id] - IDX[b.id]; });
       freshList = lastRounds;
       var stable = function (list) { return list.map(function (it, k) { return [unitRank(it), k, it]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; }); };
       due = stable(due); later = stable(later);
@@ -2487,8 +2558,8 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
       h += "</div><p>Nothing left to review today.</p>";
     }
     h += '<p class="muted small">Review sessions in the last 7 days: ' + week + ".</p>";
-    if (preTest()) h += '<p class="small"><strong>' + esc(TEST_NAME) + " " + esc(testDayText()) + '.</strong> Until then, today’s review leads with this unit’s questions, in the order he taught them. Rounds ' + (TEST_FROM_ROUND + 1) + " to " + TEST_LAST_ROUND + ' below are the whole unit; do the ones you haven’t finished if you want the full set before the test.</p>' +
-      (roundDone(12) < roundIdx(12).length ? '<p class="small"><strong>Newest: Round 13.</strong> Lens and mirror math and diffraction, from November 30 to December 4. The daily review gets to it last, so it’s worth doing the round in one sitting before Thursday: about 30 minutes, with paper and your data booklet.</p><button class="ghost" id="gonew" type="button">' + (roundDone(12) > 0 ? "Carry on with Round 13" : "Start Round 13") + "</button>" : "");
+    if (preTest()) h += '<p class="small"><strong>' + esc(TEST_NAME) + " " + esc(testDayText()) + '.</strong> Until then, today’s review starts with his own review questions (Round 15) and the newest lessons (Round 13), then the rest of the unit. Rounds ' + (TEST_FROM_ROUND + 1) + " to " + TEST_LAST_ROUND + ' and Round 15 below are the whole unit; do the ones you haven’t finished if you want the full set before the test.</p>' +
+      (roundDone(12) < roundIdx(12).length ? '<p class="small"><strong>Newest: Round 13.</strong> Lens and mirror math and diffraction, from November 30 to December 4. Today’s review now brings in a Round 13 paper question most days; doing the whole round in one sitting before Thursday covers all of it: about 30 minutes, with paper and your data booklet.</p><button class="ghost" id="gonew" type="button">' + (roundDone(12) > 0 ? "Carry on with Round 13" : "Start Round 13") + "</button>" : "");
     else if (roundDone(12) < roundIdx(12).length) h += '<p class="small"><strong>New: lens and mirror math, and diffraction.</strong> Round 13 is what he taught November 30 to December 4. Today’s review now starts with it; the full round is about 30 minutes in one sitting.</p><button class="ghost" id="gonew" type="button">' + (roundDone(12) > 0 ? "Carry on with Round 13" : "Start Round 13") + "</button>";
     h += "</div>";
 
