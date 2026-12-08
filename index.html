@@ -2178,6 +2178,23 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
   // instead of the taught order. Rank: 0 Round 15 multiple choice; 1 Round 13;
   // 2 the rest of Round 15; 3 Rounds 10 to 12 in taught order. Empty list = taught order only.
   var TEST_LEAD = [14, 12];
+  // EMR test run (Ace, December 8): one pass through the whole unit, at least one question from every
+  // EMR topic in the order he taught them. 25 questions (20 multiple choice, 5 worked), about the length of
+  // his recorded unit tests (pilot/test-patterns.md). Only questions already on the page, mostly from his
+  // review material. One try each, no hints until it is answered; a miss shows the answer and all four
+  // hints and comes back in the daily review. Kept in state.tr; answers also go to the review schedule and log.
+  var TR_NAME = "EMR test run";
+  var TR_IDS = [
+    "notes97", "eextra5", "eprerev2", "notes99", "own34c", "notes102", "eextra31",   // 34: EMR and the spectrum
+    "eextra23", "eprerev3", "eextra28",                                               // 36: speed of light
+    "own38a", "pq12mc1", "own38b", "pq12nr1",                                         // 38: refraction
+    "own39a", "eextra39",                                                             // 39: total internal reflection
+    "own40b", "eextra41", "own40e", "pkg40e1",                                        // 40: lenses
+    "own41a", "pkg41p7",                                                              // 41: curved mirrors
+    "own43a", "own43c", "pkg43e3"                                                     // 43: diffraction
+  ];
+  var TR_TOPICS = { 34: "What EMR is and the spectrum", 36: "Measuring the speed of light", 38: "Refraction and Snell’s law",
+                    39: "Total internal reflection", 40: "Lenses", 41: "Curved mirrors", 43: "Diffraction and interference" };
   function preTest() { return TEST_DAY !== null && today() <= TEST_DAY; }
   function inTestRounds(it) { return ((it.r >= TEST_FROM_ROUND && it.r < TEST_LAST_ROUND) || TEST_ALSO_ROUNDS.indexOf(it.r) >= 0) && it.t >= TEST_UNIT_FROM; }
   function leadRank(it) {
@@ -2210,7 +2227,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
   function fresh() {
     return { screen: "start", ctx: "round", i: 0, items: ITEMS.map(freshItem),
              rounds: ROUNDS.map(function () { return { s: null, f: null }; }),
-             rv: freshRv(), notes: ["", "", ""], confirmReset: false, copied: "" };
+             rv: freshRv(), tr: null, notes: ["", "", ""], confirmReset: false, copied: "" };
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (x) {} }
   function load() {
@@ -2379,6 +2396,14 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     } else if (d.pos >= d.ids.length) return;
     state.ctx = "review"; state.screen = "card"; save(); render(); window.scrollTo(0, 0);
   }
+  function openTrun(restart) {
+    if (!state.tr || restart) {
+      var ids = TR_IDS.filter(function (id) { return IDX[id] !== undefined; });
+      state.tr = { ids: ids, pos: 0, st: ids.map(freshItem), started: now(), finished: null };
+    }
+    if (state.tr.pos >= state.tr.ids.length) return;
+    state.ctx = "trun"; state.screen = "card"; save(); render(); window.scrollTo(0, 0);
+  }
   function moreToday() {
     var d = state.rv.day; if (!d) return;
     var ids = extraIds(EXTRA, d.ids);
@@ -2391,6 +2416,10 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
 
   /* ---------- the card in front of him ---------- */
   function cur() {
+    if (state.ctx === "trun" && state.tr && state.tr.pos < state.tr.ids.length) {
+      var T = state.tr, j = IDX[T.ids[T.pos]];
+      return { it: ITEMS[j], st: T.st[T.pos], i: j, review: false, trun: true, pos: T.pos, n: T.ids.length };
+    }
     if (state.ctx === "review" && state.rv.day) {
       var d = state.rv.day, i = IDX[d.ids[d.pos]];
       return { it: ITEMS[i], st: d.st[d.pos], i: i, review: true, pos: d.pos, n: d.ids.length };
@@ -2430,6 +2459,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
         if (!st.slip) st.slip = !unitOk ? "units" : (numOk && !dirOk ? "direction" : "");
       }
     }
+    if (C.trun && !st.done) { st.hints = 4; finish(st, false); } // one try, like the test: show the answer and the hints
     save(); render();
     var target = document.getElementById(st.done ? "result" : "hint-" + st.hints);
     if (target && target.scrollIntoView) target.scrollIntoView({ block: "nearest", behavior: "auto" });
@@ -2437,6 +2467,16 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
   function reveal() { finish(cur().st, false); save(); render(); }
   function next() {
     var C = cur(), st = C.st;
+    if (C.trun) {
+      if (!st.bumped) {
+        st.bumped = true;
+        sched(state.rv, C.it.id, st, st.at || now());
+        state.rv.log.push({ id: C.it.id, at: st.at, first: first(st), solved: st.solved, hints: st.hints, wrong: st.wrong, slip: st.slip, flag: st.flag, video: !!st.video, tr: true });
+      }
+      state.tr.pos += 1;
+      if (state.tr.pos >= state.tr.ids.length) { state.tr.finished = now(); state.ctx = "round"; state.screen = "start"; }
+      save(); render(); window.scrollTo(0, 0); return;
+    }
     if (!st.bumped) {
       st.bumped = true;
       sched(state.rv, C.it.id, st, st.at || now());
@@ -2473,7 +2513,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     });
     state.rv.log.forEach(function (e) {
       var it = ITEMS[IDX[e.id]]; if (!it) return;
-      out.push({ at: e.at || 0, set: "Daily review (phone)", it: it, first: e.first, solved: e.solved, hints: e.hints, wrong: e.wrong, slip: e.slip, flag: e.flag, video: !!e.video });
+      out.push({ at: e.at || 0, set: e.tr ? "EMR test run (phone)" : "Daily review (phone)", it: it, first: e.first, solved: e.solved, hints: e.hints, wrong: e.wrong, slip: e.slip, flag: e.flag, video: !!e.video });
     });
     out.sort(function (a, b) { return a.at - b.at; });
     return out;
@@ -2563,6 +2603,25 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     else if (roundDone(12) < roundIdx(12).length) h += '<p class="small"><strong>New: lens and mirror math, and diffraction.</strong> Round 13 is what he taught November 30 to December 4. Today’s review now starts with it; the full round is about 30 minutes in one sitting.</p><button class="ghost" id="gonew" type="button">' + (roundDone(12) > 0 ? "Carry on with Round 13" : "Start Round 13") + "</button>";
     h += "</div>";
 
+    var T = state.tr;
+    h += '<div class="panel round"><div class="head"><h2>' + TR_NAME + '</h2><span class="status' + (T && T.finished ? " done" : "") + '">' +
+         (T && T.finished ? "done" : T ? T.pos + " of " + T.ids.length : TR_IDS.length + " questions") + "</span></div>";
+    if (T && T.finished) {
+      var right = 0, byT = {}, order = [];
+      T.ids.forEach(function (id, k) {
+        var tp = ITEMS[IDX[id]].t, ok = first(T.st[k]);
+        if (!byT[tp]) { byT[tp] = [0, 0]; order.push(tp); }
+        byT[tp][1] += 1; if (ok) { byT[tp][0] += 1; right += 1; }
+      });
+      h += "<p>" + right + " of " + T.ids.length + " right. The ones you missed come back in your daily review, starting tomorrow.</p><ul class=\"small\">" +
+           order.map(function (tp) { return "<li>" + esc(TR_TOPICS[tp] || ("Topic " + tp)) + ": " + byT[tp][0] + " of " + byT[tp][1] + "</li>"; }).join("") + "</ul>" +
+           '<button class="ghost" id="trnew" type="button">Do it again</button>';
+    } else {
+      h += "<p>One pass through the whole EMR unit: " + TR_IDS.length + " questions, at least one from every topic, in the order he taught them. That’s about the length of his unit test. One try each and no hints, like the test. If you miss one, you see the answer and the hints, and it comes back in your daily review. About 40 minutes with paper and your data booklet; you can stop and carry on later.</p>" +
+           '<button class="' + (T ? "primary" : "ghost") + '" id="trgo" type="button">' + (T ? "Carry on" : "Start the test run") + "</button>";
+    }
+    h += "</div>";
+
     h += '<h2 class="sub">Practice rounds</h2>';
     ROUNDS.forEach(function (R, r) {
       var n = roundIdx(r).length, dn = roundDone(r), begun = dn > 0 || roundIdx(r).some(function (i) { return state.items[i].wrong > 0; });
@@ -2574,6 +2633,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     h += '<p class="muted small">If you get one wrong, you get a hint instead of the answer. You can ask for more hints, one at a time. Your answers stay on this phone unless you copy them.</p>';
     h += '<p class="muted small">The numbers and question numbers match Mr. Dickie’s sheets, so you can find each question on your own copy. The wording and diagrams are different. Answers to the notes questions and the EXTRA Questions come from his keys. Answers to the practice-sheet questions were worked out for this page, so they aren’t his official key. Some questions say “Written for this page”: they follow his notes and lessons, but they aren’t his questions. If you think an answer here is wrong, tap “I think the key is wrong on this one” under that question.</p>';
     paint(h);
+    on("trgo", function () { openTrun(false); }); on("trnew", function () { openTrun(true); });
     on("review", openReview); on("more", moreToday); on("gonew", function () { startRound(12); });
     ROUNDS.forEach(function (R, r) { on("go" + r, function () { startRound(r); }); });
     on("tolog", function () { state.screen = "end"; save(); render(); window.scrollTo(0, 0); });
@@ -2601,7 +2661,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
 
   function renderCard() {
     var C = cur(), it = C.it, st = C.st, mc = isMC(it), tag = tagFor(C);
-    var label = C.review ? "Today" : "Round " + (it.r + 1);
+    var label = C.trun ? TR_NAME : C.review ? "Today" : "Round " + (it.r + 1);
     var h = "";
     h += '<div class="top"><span class="count">' + label + " · " + (C.pos + 1) + " of " + C.n + '</span><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + C.n + '" aria-valuenow="' + C.pos + '"><i style="width:' + Math.round(100 * C.pos / C.n) + '%"></i></div></div>';
     h += '<div class="panel stack">';
@@ -2609,6 +2669,7 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
     if (it.stem) h += '<p class="stem">' + fmt(it.stem) + "</p>";
     if (it.fig) h += '<div class="fig">' + it.fig + "</div>";
     h += '<p class="question">' + fmt(it.text) + "</p>";
+    if (C.trun && !st.done) h += '<p class="muted small">' + (mc ? "One try, like the test." : "One try, like the test. Work it out on paper with your data booklet before you type anything.") + "</p>";
     if (C.review && !mc) h += '<p class="muted small">This is today’s paper question. Work the whole thing out on paper before you type anything.</p>';
     h += "</div>";
 
@@ -2658,9 +2719,9 @@ h2.sub { font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase
         h += '<div class="panel stack"><span class="lab" style="margin:0">What tripped you up?</span><div class="chips" id="slips">' + SLIPS.map(function (s) {
              return '<button type="button" class="chip word" data-s="' + s + '" aria-pressed="' + (st.slip === s) + '">' + s + "</button>"; }).join("") + "</div></div>";
       }
-      var last = C.review ? C.pos === C.n - 1 : !roundIdx(it.r).some(function (k) { return !state.items[k].done; });
+      var last = (C.review || C.trun) ? C.pos === C.n - 1 : !roundIdx(it.r).some(function (k) { return !state.items[k].done; });
       h += '<button class="primary" id="next" type="button"' + (st.wrong > 0 && !st.slip ? " disabled" : "") + ">" +
-           (!last ? "Next question" : C.review ? "Finish today’s review" : "Finish round " + (it.r + 1)) + "</button>";
+           (!last ? "Next question" : C.trun ? "Finish the test run" : C.review ? "Finish today’s review" : "Finish round " + (it.r + 1)) + "</button>";
       h += '<button class="link" id="flag" type="button">' + (st.flag ? "Flagged: you think the key is wrong. Tap to undo." : "I think the key is wrong on this one") + "</button>";
     }
     h += '<button class="link" id="home" type="button">Back to the start</button>';
